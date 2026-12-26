@@ -3,6 +3,7 @@ message: "Please cite the preprint when using these results or their formalizati
 title: "Four structural reductions for the chromatic symmetric function of a tree"
 version: "1.0.0"
 date-released: "2026-12-26"
+doi: "10.5281/zenodo.25647288"
 authors:
   - family-names: Yan
     given-names: Shuhao
@@ -10,6 +11,13 @@ authors:
     orcid: "https://orcid.org/0009-0002-6707-6889"
 url: "https://github.com/top-ace/stanley-tree-reductions"
 repository-code: "https://github.com/top-ace/stanley-tree-reductions"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25647288"
+    description: "Zenodo version DOI for v1.0.0 of the preprint and supplements."
+  - type: doi
+    value: "10.5281/zenodo.25647287"
+    description: "Zenodo concept DOI for all versions of the preprint and supplements."
 license:
   - CC-BY-4.0
   - MIT
@@ -29,4 +37,5 @@ preferred-citation:
   year: 2026
   month: 12
   version: "1.0.0"
-  url: "https://github.com/top-ace/stanley-tree-reductions"
+  doi: "10.5281/zenodo.25647288"
+  url: "https://doi.org/10.5281/zenodo.25647288"
