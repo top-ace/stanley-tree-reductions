@@ -5,6 +5,7 @@
 **Shuhao Yan** · Nankai University, Tianjin, China  
 December 26, 2026 · v1.0.0
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25647288-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25647288)
 [![Preprint PDF · 23 pages](https://img.shields.io/badge/Preprint_PDF-23_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
 [![Version v1.0.0](https://img.shields.io/badge/Version-v1.0.0-155C62?style=flat-square&logo=github&logoColor=white)](https://github.com/top-ace/stanley-tree-reductions)
 [![Lean 4.36 · 100% Verified (0 sorry, 135/135 leanchecker)](https://img.shields.io/badge/Lean_4.36-100%25_Verified_%280_sorry%2C_135%2F135_leanchecker%29-238636?style=flat-square)](lean/REPLAY.txt)
@@ -13,7 +14,7 @@ December 26, 2026 · v1.0.0
 [![Manuscript · CC BY 4.0](https://img.shields.io/badge/Manuscript-CC_BY_4.0-4A6FA5?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
 [![Code · MIT License](https://img.shields.io/badge/Code-MIT-705884?style=flat-square)](lean/LICENSE)
 
-[**Read the paper**](main.pdf) · [**Four theorems**](#four-theorems) · [**22 Lean entry points**](#22-lean-entry-points) · [**Reproduce**](#reproduce-the-results) · [**Cite**](#citation)
+[**Zenodo v1.0.0**](https://doi.org/10.5281/zenodo.25647288) · [**All versions**](https://doi.org/10.5281/zenodo.25647287) · [**Read the paper**](main.pdf) · [**Four theorems**](#four-theorems) · [**22 Lean entry points**](#22-lean-entry-points) · [**Reproduce**](#reproduce-the-results) · [**Cite**](#citation)
 
 </div>
 
@@ -143,17 +144,23 @@ The source archives open at their respective project roots. Extract them into se
 
 ```bibtex
 @misc{yan2026tree_reductions,
-  author  = {Shuhao Yan},
-  title   = {Four structural reductions for the chromatic symmetric function of a tree},
-  year    = {2026},
-  month   = dec,
-  version = {1.0.0},
-  note    = {Preprint, December 26, 2026},
-  url     = {https://github.com/top-ace/stanley-tree-reductions}
+  author    = {Shuhao Yan},
+  title     = {Four structural reductions for the chromatic symmetric function of a tree},
+  year      = {2026},
+  month     = dec,
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25647288},
+  url       = {https://doi.org/10.5281/zenodo.25647288}
 }
 ```
 
-**Companion preprint.** Shuhao Yan, *Reconstructing trees with at least three edges of maximum split size*, v2.0.0. [Zenodo version DOI 10.5281/zenodo.25526420](https://doi.org/10.5281/zenodo.25526420) · [All versions 10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130) · [Companion repository](https://github.com/top-ace/stanley-tree-m3)
+- **Version 1.0.0 DOI:** [10.5281/zenodo.25647288](https://doi.org/10.5281/zenodo.25647288)
+- **All-versions Concept DOI:** [10.5281/zenodo.25647287](https://doi.org/10.5281/zenodo.25647287)
+
+**Companion preprints.**
+- Shuhao Yan, *Reconstructing trees with at least three edges of maximum split size*, v2.0.0. [Zenodo DOI 10.5281/zenodo.25526420](https://doi.org/10.5281/zenodo.25526420) · [All versions 10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130) · [GitHub](https://github.com/top-ace/stanley-tree-m3)
+- Shuhao Yan, *Trees of diameter seven are determined by their chromatic symmetric functions*, v1.0.0. [GitHub](https://github.com/top-ace/stanley-tree-diameter7)
 
 ## License and contact
 
