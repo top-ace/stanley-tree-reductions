@@ -1,0 +1,16 @@
+3.12.3 NetworkX 3.7
+rooted b=2 types=1
+rooted b=3 types=2
+rooted b=4 types=4
+rooted b=5 types=9
+rooted b=6 types=20
+n 4 {'N=2': 1, 'fixed_B': 2, 'one_port': 1, 'sizes': 2, 'tiled': 1, 'true_root': 1, 'uniform': 1, 'unlabelled': 2}
+n 6 {'N=2': 2, 'N=3': 1, 'fixed_B': 18, 'one_port': 4, 'root_alone_false_positive': 1, 'sizes': 12, 'tiled': 5, 'true_root': 4, 'uniform': 3, 'unlabelled': 6}
+n 8 {'N=2': 4, 'N>=4': 2, 'fixed_B': 115, 'one_port': 12, 'root_alone_false_positive': 6, 'sizes': 46, 'tiled': 15, 'true_root': 12, 'uniform': 6, 'unlabelled': 23}
+n 9 {'N=3': 2, 'fixed_B': 94, 'one_port': 6, 'root_alone_false_positive': 4, 'sizes': 47, 'tiled': 13, 'true_root': 6, 'uniform': 2, 'unlabelled': 47}
+n 10 {'N=2': 9, 'N>=4': 3, 'fixed_B': 1060, 'one_port': 48, 'root_alone_false_positive': 30, 'sizes': 212, 'tiled': 60, 'true_root': 42, 'uniform': 12, 'unlabelled': 106}
+n 12 {'N=2': 20, 'N=3': 4, 'N>=4': 10, 'fixed_B': 14877, 'one_port': 274, 'root_alone_false_positive': 196, 'sizes': 2204, 'tiled': 464, 'true_root': 230, 'uniform': 34, 'unlabelled': 551}
+totals {'N=2': 36, 'N=3': 7, 'N>=4': 15, 'fixed_B': 16166, 'one_port': 345, 'root_alone_false_positive': 237, 'sizes': 2523, 'tiled': 558, 'true_root': 295, 'uniform': 58, 'unlabelled': 735}
+negative control root alone (6, 2, [(0, 4), (1, 0), (1, 2), (1, 3), (4, 5)], (((), 1), ((1,), Fraction(1, 1))))
+negative control one-port and root (10, 5, [(0, 6), (0, 8), (1, 0), (1, 2), (1, 3), (1, 4), (1, 5), (6, 7), (8, 9)], (((), 1), ((1,), Fraction(3, 1)), ((1, 1), Fraction(4, 1)), ((1, 1, 1), Fraction(3, 1)), ((1, 1, 1, 1), Fraction(1, 1)), ((1, 1, 2), Fraction(1, 1)), ((1, 2), Fraction(2, 1)), ((2,), Fraction(1, 1))))
+PASS: tiling, forbidden two-parts, projection, truncated roots, full membership

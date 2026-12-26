@@ -1,0 +1,119 @@
+\subsection{The orders remaining after removal of heavy branches}
+For a bag \(\mathcal D\), let \(r_k(\mathcal D)\) be the least mass left
+after removing at most \(k\) members. Equivalently, remove the \(k\)
+largest members, or the entire bag if it has fewer than \(k\).
+Remove the same subbag \(\mathcal I\) from both pools and call the
+remainders \(\mathcal R,\mathcal S\). In this subsection let
+\(\gamma=\wt(\mathcal I)\). The common subbag can be smaller than the
+full intersection.
+
+\begin{proposition}[Residual orders]\label{prop:residual}
+For two trees as in Theorem~\ref{thm:twin} with the same \(U\),
+and for every \(k\ge0\),
+\begin{equation}\label{eq:residue}
+ r_k(\mathcal R)\ne r_k(\mathcal S)
+ \quad\Longrightarrow\quad
+ \gamma+3+\max\{r_k(\mathcal R),r_k(\mathcal S)\}<m .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This time set all \(p_i=w\), leaving \(w\) indeterminate. Write
+\(Q_D^*(X,w)\) for the image of the factor \(Q_D\) in~\eqref{eq:open}
+and \(B^*_{\mathcal D}\) for the product of these factors over a bag.
+We have
+\[
+ Q_D^*=X\prod_{A\in\ch(D)}Q_A^*+w(1+w)^{|D|-1},\qquad
+ B^*_{\mathcal D}(1,w)=(1+w)^{\wt(\mathcal D)} .
+\]
+The coefficients are nonnegative integers. Alter the value of \(p_m\)
+to \(w-w(1+w)^{m-1}\). As in Lemma~\ref{lem:endpoint}, the open
+polynomial at the centroid becomes \(P=X^3B^*_{\mathcal P}\).
+The image of the ordinary polynomial is
+\[
+ wP(1,w)-w(1+w)^{m-1}[X^m]P.
+\]
+Both pools have mass \(n-3\). The first term is therefore the same
+for the two trees. The second term and the marks above \(m\) give
+coefficient agreement in all degrees at least \(m\).
+
+If the residual bags differ, their products differ as well, since
+at \(w=2\) the factors are the integral ones for \((2,3)\) in
+Lemma~\ref{lem:integral}. For
+\(d=\deg_X(B^*_{\mathcal R}-B^*_{\mathcal S})\), cancellation of the
+common monic factor gives \(\gamma+3+d<m\).
+For every \(\ell\ge d\), evaluation at \(X=1\) and cancellation
+of the matching higher terms give
+\begin{equation}\label{eq:low-sum}
+ \sum_{i=0}^{\ell}[X^i] B^*_{\mathcal R}
+   =\sum_{i=0}^{\ell}[X^i] B^*_{\mathcal S}.
+\end{equation}
+
+In a bag product \(X^iw^j\) records \(i\) vertices still attached
+to a common host after \(j\) cuts, with the host edges also available
+for cutting. If a branch loses any vertex, at least one cut is
+spent on that branch. Cutting its host edge instead can only reduce
+the number of retained vertices. Hence the minimum \(i\) attainable
+with \(j\le k\) is exactly \(r_k\). By nonnegativity, a side of
+\eqref{eq:low-sum} has some term of \(w\)-degree at most \(k\)
+precisely when its \(r_k\) is at most \(\ell\).
+If the two minima differ, take \(\ell\) equal to the larger of \(d\)
+and the smaller minimum. The larger minimum must be at most \(d\),
+which proves~\eqref{eq:residue}.
+\end{proof}
+
+\proofpart{The cardinality refinement}
+Take the full intersection for \(\mathcal I\). If the two residual
+bags have cardinalities differing by \(h>0\), take \(k\) equal to
+the smaller cardinality. The two minima are zero and at least \(h\).
+Thus \(\gamma+3+h<m\). If the two cardinalities both equal \(r\)
+and the residual masses both equal \(s\), the two products have the
+same constant term in \(X\), namely \(w^r(1+w)^{s-r}\). They also
+agree at \(X=1\). A nonzero difference therefore has \(d\ge2\),
+forcing \(\gamma+5<m\). Joint allocation now gives the remaining
+claims of Theorem~\ref{thm:twin}. \hfill\qedsymbol
+
+\clearpage
+\subsection{An exact limit of the shifted data}
+Fix \(m\ge6\). Retain only the values
+\[
+ \psi_m(U_T),\qquad
+ \psi_m(\pd j U_T)\quad(j>m).
+\]
+Among trees in the two-largest-branch domain, equality of these
+values plus common mass at least \(t\) forces equality of the
+pools for every pair if and only if \(t\ge m-4\), for integer
+\(t\ge0\). Sufficiency was proved in~\eqref{eq:strongtail}.
+
+For necessity write \(h=m-6\), let \(o\) be a leaf, and write
+\(ko\) for a bag of \(k\) leaves. Use parentheses for adding a
+root. Define
+\[
+ d=(o,o),\quad e=(o,o,o),\quad
+ r=(e,ho),\quad s=(d,(h+1)o).
+\]
+In two trees with empty central bag take the following end bags.
+\[
+\begin{array}{c|cc}
+ &\text{left}&\text{right}\\ \hline
+ T  & \{d\}\uplus(h+2)o &\{r\}\\
+ T' & \{e\}\uplus(h+1)o &\{s\}
+\end{array}
+\]
+\input{sections/example-shift}
+The four end bags have mass \(h+5\) each. The common pool consists
+of \(h+1=m-5\) leaves, since \(r,s\) have distinct child bags.
+At \(Y=3\), put \(L=X+3\). The factors for \(d,e\) are
+\(D=3+XL^2,\ E=3+XL^3\). Consequently
+\[
+ G-G'=L^{h+2}D(3+XL^h E)-L^{h+1}E(3+XL^{h+1}D)
+       =9(L-1)L^{h+1}.
+\]
+The highest degree of \(X^3(G-G')\) is \(m-1\), so the retained
+data coincide. The full ordinary polynomials, however, are different.
+Indeed the degrees at the two vertices that change are
+\(h+4,h+2\) in \(T\) and \(h+3,h+3\) in \(T'\), with the remaining
+degrees matching as multisets. The coefficient of \(X\) in
+\(C_T(X,3)-C_{T'}(X,3)\) is \(4\cdot3^{h+2}\).
+By~\eqref{eq:boundary} this separates the two trees. The exact
+threshold proved here concerns only the retained data.

@@ -1,0 +1,20 @@
+n frames distinct_pools collisions residual_tests_min_to_max
+3 1 1 0 0
+4 0 0 0 0
+5 1 1 0 0
+6 1 1 0 0
+7 4 4 0 0
+8 4 4 0 0
+9 17 15 0 0
+10 17 15 0 0
+11 75 66 0 0
+12 95 70 0 0
+13 363 309 2 8
+14 473 362 0 0
+15 2127 1671 25 99
+16 2657 1996 5 21
+17 11956 9772 205 809
+18 17128 11758 60 239
+19 73252 59751 1445 5675
+totals {'frames': 108171, 'distinct_pools': 85796, 'collisions': 1742, 'comparisons': 6851, 'gap_five': 163}
+PASS: two symbolic encodings, residual masses, equal-count improvement, 15 sharpness examples

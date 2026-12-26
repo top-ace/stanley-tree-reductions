@@ -1,0 +1,12 @@
+One-vertex subdivision: (C,P) = (0,1) for b = 2,...,20.
+One test alone: b = 2 m = 3, (C,P) = (4, 2)
+One test alone: b = 3 m = 3, (C,P) = (5, 3)
+Without equal original U: P4 and K1,3 both have deletion P3.
+Unequal ends: the same five-vertex tree and pool admit different central bags.
+Product: shared quotient and truncated root, [p5 p3 p1^2] = 9 and 8.
+Six-vertex path: smaller sides [1, 1, 2, 2, 3]
+Eleven vertices: G-G' = 9(X+2)(X+3), endpoint evaluations -1392 -1365
+Sharpness: n = 13 equal shifted values = -11679 singleton gap = 36
+Sharpness: n = 15 equal shifted values = -235131 singleton gap = 108
+Sharpness: n = 17 equal shifted values = -3926139 singleton gap = 324
+PASS: all examples by independent edge subsets.

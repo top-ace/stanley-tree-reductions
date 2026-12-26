@@ -1,0 +1,19 @@
+3.12.3 NetworkX 3.7
+n  frames  distinct_pools_by_arm_size  collisions_before  after
+3 1 1 0 0
+4 0 0 0 0
+5 1 1 0 0
+6 1 1 0 0
+7 4 4 0 0
+8 4 4 0 0
+9 17 15 0 0
+10 17 15 0 0
+11 75 66 1 0
+12 95 70 0 0
+13 363 309 12 2
+14 473 362 2 0
+15 2127 1671 92 25
+16 2657 1996 25 5
+witness n,a,g,pools,shifted values (11, 5, 1, ((), (), ((),), (((), ()),)), ((), ((), ()), (((),), ())), -1392, -1365)
+totals {'independent_edge_enumerations': 215, 'frames': 5835, 'pools': 4515, 'old_collisions': 132, 'new_collisions': 32, 'resolved_at_a_minus_four': 21}
+PASS: endpoint from the full shifted polynomial, normalization, common-mass implication

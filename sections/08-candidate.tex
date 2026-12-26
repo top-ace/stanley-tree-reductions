@@ -1,0 +1,80 @@
+\section{Recovering the block and the quotient}\label{sec:recover}
+
+Sections~\ref{sec:tiling}--\ref{sec:tails} prove the equivalence
+\eqref{eq:membership}. We finish Theorem~\ref{thm:prod} by removing
+the need to present \(B\) in advance.
+
+\subsection{One candidate for a prescribed order}
+Suppose only \(U_T\), \(b\) and \(N\) are supplied, with \(bN=n\)
+and \(b,N\ge2\). Write
+\[
+ d_i=\pd{n-i}U_T\quad(0\le i<b),\qquad d_0=1 .
+\]
+If the product is genuine, marking a block of order \(n-i\)
+uses all \(N\) ports. With \(P_B(t)=t^b E_B(1/t)\) this yields
+\(d_i=[t^i]P_B^N\). Since \(E_B\) is monic and has no constant
+term, \(P_B(0)=1\) and \(\deg P_B<b\).
+
+For any input with \(d_0=1\), take \(P_0=1\) and for \(1\le i<b\) set
+\begin{equation}\label{eq:solve}
+ P_i=P_{i-1}+
+          \frac{d_i-[t^i]P_{i-1}^{\,N}}{N}\,t^i .
+\end{equation}
+Adding \(c t^i\) changes the coefficient of degree \(i\) in the
+\(N\)-th power by \(Nc\) and preserves the lower coefficients.
+This proves existence and uniqueness in~\eqref{eq:root}, with
+\(P=P_{b-1}\). The recurrence takes place over \(\Q\).
+
+\proofpart{Rooted validation}
+Form \(E^*(y)=y^bP(1/y)\). At order \(s\), require a monic polynomial
+of \(y\)-degree \(s\), with zero constant term, integral coefficients
+in the \(p_i\), and weight \(s\). The order-one case must be \(y\).
+Factor the quotient by \(y\) into irreducible factors normalized to
+be monic in \(y\). For each factor \(Q\) of \(y\)-degree \(r\),
+require \(1\le r<s\), that \(Q-p_r\) use only labels below \(r\),
+and that
+\[
+ E'=Q-Q(0),\qquad \cl(E')=Q(0).
+\]
+Apply the order-\(r\) test to \(E'\), accounting for multiplicities,
+and check that the product of all factors times \(y\) is the input.
+Only finitely many variables occur at any stage. Recursion terminates
+because the orders decrease. Necessity follows from~\eqref{eq:open}
+and Lemma~\ref{lem:root}. Conversely the validated children construct
+a rooted tree with exactly the proposed open polynomial.
+
+\proofpart{Final check}
+For the validated block, check~\eqref{eq:full} in the original labels.
+A genuine product passes, and passing implies membership, hence a
+genuine product by~\eqref{eq:membership}. The block is unique up to
+rooted isomorphism by~\eqref{eq:solve} and Lemma~\ref{lem:root}.
+
+\begin{example}[Why the final check matters]\label{ex:root}
+Let a root have \(i\) leaf children and \(j\) children each supporting
+one leaf. Its open polynomial is
+\[
+ E_{i,j}=y(y+p_1)^i\big(y^2+p_1y+p_2+p_1^2\big)^j .
+\]
+Consider the three five-vertex rooted trees
+\(A=(4,0),\ D=(0,2),\ B=(2,1)\). Then \(E_AE_D=E_B^2\).
+Joining the roots of \(A,D\) therefore gives the same candidate as
+joining two copies of \(B\), even with the full open product known.
+The two ordinary polynomials differ. The contribution from keeping
+the joining edge is identical, but cutting it yields \(U_AU_D\) or
+\(U_B^2\). The coefficient of \(p_5p_3p_1^2\) in these last products
+is \(6+3=9\) or \(4+4=8\), respectively. This follows by deleting
+two edges in each five-vertex tree.
+\end{example}
+
+\subsection{Preserving a counterexample}
+The edges whose deletion gives two orders divisible by \(b\) are
+intrinsic. In a genuine product they are exactly the skeleton edges.
+Contracting all other edges therefore recovers the skeleton up to
+isomorphism. Conversely a skeleton isomorphism lifts by using the same
+rooted copy at each vertex. If \(T'\) has \(U_{T'}=U_T\), it passes
+the test with the same \(B\). Both quotient polynomials are
+\(\pi_b U_T\). Nonisomorphic inputs thus yield nonisomorphic
+\(N\)-vertex quotients with the same \(U\). Since \(N<Nb\), the
+minimal-pair assertion follows. The uniqueness here is for the
+prescribed \(b\). No choice of an order for iterated reductions is
+needed. \hfill\qedsymbol

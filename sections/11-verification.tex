@@ -1,0 +1,100 @@
+\clearpage
+\appendix
+\section{Formal statements and finite checks}\label{sec:verification}
+
+\subsection{Graph interface}
+The accompanying Lean 4.36.0 library works with finite
+\lean{SimpleGraph} objects satisfying \lean{IsTree}. Its
+\lean{Cuts.cutU} is the sum over the powerset of the edge set, with
+a factor for every connected component after deletion. The vertex
+types of the two trees may differ. The library represents rooted
+trees recursively by multisets, and proves existence and uniqueness
+of this representation and agreement with the graph cut sums in
+\lean{Cuts.graph\_cut\_sum}. The subdivision construction uses distinct
+interior vertices indexed by a skeleton edge and a position. The rooted
+product uses the Cartesian product of the two vertex sets.
+
+The table lists entry points after importing \lean{StanleyRed}.
+Names in the right column have the common prefix \lean{StanleyRed.}
+omitted. Pool intersection uses the minimum multiplicity of each rooted type.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration \\
+\midrule
+Theorem~\ref{thm:sub}, recognition & \texttt{Subdivision.recognition\_by\_paths}\\
+Marked inverse & \texttt{Subdivision.Routes.inverse}\\
+Counterexample descent & \texttt{Subdivision.Routes.strict\_descent}\\
+Theorem~\ref{thm:prod}, fixed block & \texttt{ProductGraph.self\_certify}\\
+Unknown block & \texttt{ProductGraph.test\_iff}\\
+Rooted uniqueness & \texttt{ProductGraph.unique\_root}\\
+Quotient descent & \texttt{ProductGraph.strict\_descent}\\
+Two orientations & \texttt{Mirror.Graph.two\_orientations}\\
+Interchangeable ports & \texttt{Mirror.Graph.rigid}\\
+Theorem~\ref{thm:card}, a leaf & \texttt{Cards.Subsets.leaf\_iff}\\
+One replacement & \texttt{Cards.Subsets.exchange\_iff}\\
+Leaf difference & \texttt{Cards.Subsets.leaf\_change\_iff}\\
+Replacement difference & \texttt{Cards.Subsets.exchange\_change\_iff}\\
+Theorem~\ref{thm:twin}, domain & \texttt{Cards.Detect.certified\_iff}\\
+Endpoint equality & \texttt{Cards.Frame.Twin.endpoint}\\
+Common mass & \texttt{Cards.two\_largest\_four}\\
+Joint allocation & \texttt{Cards.three\_hosts}\\
+Two univariate inputs & \texttt{Cards.three\_hosts\_two\_inputs}\\
+Branch counts & \texttt{Cards.two\_largest\_count}\\
+Residual orders & \texttt{Cards.two\_largest\_residues}\\
+Fixed shifted values & \texttt{Sharpness.graph\_threshold}\\
+Symbolic shifted values & \texttt{Sharpness.Switch.graph\_threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The library identifies rooted stretching with the path construction,
+models vertex deletion by an induced subgraph, and proves the
+connected-set formula for arbitrary boundary weights in
+\lean{Cards.Subsets.connectedC\_eq}. Product recognition requires no
+prior partition of the input.
+
+\proofpart{Kernel checks}
+Each of the 135 modules was replayed in its own process using the
+Lean distribution's \lean{leanchecker}. The only axioms used are
+propositional extensionality, classical choice and quotient soundness. The
+\href{https://github.com/top-ace/stanley-tree-reductions}{source repository}
+contains the proofs and per-module records. The proofs do not
+depend on the finite enumerations below.
+
+\clearpage
+\subsection{Checks on actual trees}
+An independent edge-subset implementation checked the subdivision
+criterion on all 2,287 unlabelled trees of orders 2 through 13, with
+8,185 admissible choices of tree and multiplier. Separate coefficient
+tests covered 17,343 marked parts in 310 subdivisions, including
+5,606 instances of the singleton marking rule. The first integer
+test alone gave 1,955 false positives, and the second alone gave 401.
+For the product criterion, all 16,166 choices of input tree, block
+size and prescribed rooted type through order 12 agreed with direct
+decomposition. Testing only whether the truncated root came from a
+tree would have accepted 237 additional tree--size pairs.
+
+Two-tail checks used 57 cores with ports, including the direct edge
+and 30 asymmetric cases. Direct cuts on 486 attached trees agreed
+with the path decomposition. We checked 1,146 ordered triples.
+Through tail order eight, two marks eliminated all 18 nontrivial
+pairs passing the initial high-degree test.
+
+The connected-set formula was compared with vertex-subset enumeration
+on all 987 unlabelled trees through order 12. The tests included
+5,663 leaf positions giving 3,047 distinct differences, each with
+a unique leaf-rooted type. For replacement at a common host we checked
+149,746 pairs of distinct bags with both resulting orders at most nine.
+
+The endpoint check covered 5,835 configurations through order 16.
+Of 108,171 configurations through order 19, 1,742 pairs of distinct
+pools agreed on the symbolic high rows, giving 6,851 comparisons of
+residual masses. Digits in base \(2^n\) encode the coefficients exactly,
+since each is at most \(2^{n-3}\). We tested Proposition~\ref{prop:switch}
+for \(0\le h,k\le12\), including direct edge-subset checks of all
+eight pairs of order at most 17.

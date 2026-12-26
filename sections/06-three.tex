@@ -1,0 +1,101 @@
+\section{The three-vertex skeleton}\label{sec:three}
+
+For \(N=3\) the first mark in~\eqref{eq:triple} would be allowed to
+fall inside a copy. We use the ordinary total degree in the \(p_i\)
+instead. This degree counts labels, independently of their weights.
+Write \([P]_k\) for the part of ordinary degree \(k\) in these labels,
+with \(y\) ungraded.
+
+\begin{lemma}[A square and the closing map]\label{lem:square}
+Suppose \(f,g\in\ringP[y]\), \(f(0)=0\), \(y^bf=g^2\), and
+\(\cl(f)=0\). Then \(g=0\).
+\end{lemma}
+\begin{proof}
+Assume \(g\ne0\), and put \(g_i=[y^i]g\). Choose positive rational
+numbers \(x_j\) so that every nonzero \(g_i\) is nonzero at
+\(p_j=x_j\). This is possible since the product of the finitely many
+nonzero coefficients cannot vanish on an infinite Cartesian grid.
+Make the substitution
+\[
+ p_j=x_j t^{(j+b)^2}
+\]
+and let \(q_i(t)\) be the image of \(g_i\). Evaluation at \(t=1\)
+shows that the support has not changed. For this support put
+\(H_i=\deg_t q_i+2i^2\) and \(M=\max_i H_i\).
+The smallest index \(i_0\) in the support satisfies \(2i_0>b\),
+since \(f(0)=0\). Closing \(g^2/y^b\) and then substituting gives
+a sum over ordered pairs \(i,j\) of terms
+\[
+ q_i(t)q_j(t)\,x_{i+j-b}\,t^{(i+j)^2},
+ \qquad \deg_t=H_i+H_j-(i-j)^2 .
+\]
+Only diagonal terms with \(H_i=M\) reach \(2M\). The coefficient of \(t^{2M}\) is therefore
+\[
+ \sum_{H_i=M} x_{2i-b}\operatorname{lc}(q_i)^2>0.
+\]
+This contradicts \(\cl(f)=0\).
+\end{proof}
+
+Denote the open polynomials of the two end copies by \(A,D\), that
+of the middle copy by \(M\), and that of the reference copy by \(E\).
+Set \(\widehat P=P+\cl(P)\) for an open polynomial or a difference
+of open polynomials. Introduce
+\[
+ F=M\widehat A\widehat D-E\widehat E^{\,2},\qquad
+ S=M(A+D)-2E^2.
+\]
+The root at the middle port has no branch larger than \(b\).
+By~\eqref{eq:comparison} and~\eqref{eq:high},
+\(\cl(F)=0\) and \(\deg_y F\le b\).
+Since the open polynomials are independent of \(p_b\),
+\[
+ \pd b F=M(\widehat A+\widehat D)-2E\widehat E .
+\]
+Its difference from \(S\) has \(y\)-degree at most \(b\). Hence
+\(\deg_y S\le b\) as well.
+
+Let \(a=A-E,\ c=M-E,\ d=D-E,\ m=a+d\).
+The coefficient of \(p_b^2\) in the closed identity, with all other
+variables left free, is
+\begin{equation}\label{eq:three-close}
+ \cl(c+m)+[y^b]S=0.
+\end{equation}
+Indeed, cutting both skeleton edges produces the first summand by
+taking the \(p_b\) terms of two of the three closed factors. Cutting
+one skeleton edge gives the second summand, because the remaining
+merged block must supply its \(p_b\) term. Keeping both edges yields
+at most one \(p_b\).
+
+Suppose at least one difference is nonzero, and let \(h\) be the least
+ordinary degree in which any of \(a,c,d\) is nonzero. Thus \(h\ge1\).
+We use
+\begin{align}
+ S&=E(m+2c)+cm,\label{eq:s3}\\
+ F&=\widehat E^{\,2}c+E\widehat E\,\widehat m
+        +\widehat E c\widehat m+(E+c)\widehat a\widehat d .
+        \label{eq:f3}
+\end{align}
+For \(h\le k\le 2h\) assume inductively that \(c,m\) vanish in
+ordinary degrees below \(k\). The degree-zero parts of \(E,\widehat E\)
+are \(y^b\), and \(\cl\) raises ordinary degree by one. The two
+degree bounds, applied to the \(k\)-th layers of~\eqref{eq:s3}
+and~\eqref{eq:f3}, give
+\begin{equation}\label{eq:three-step}
+ [m+2c]_k=0,\qquad y^b[c+m]_k+[\widehat a\widehat d]_k=0 .
+\end{equation}
+In detail, the two layers are \(y^b\) times the respective left sides.
+Each left side must be constant in \(y\). Its constant term is zero,
+since the product term vanishes for \(k<2h\) and is
+\([a]_h[d]_h\) at \(k=2h\).
+
+For \(k<2h\) the equations force \([c]_k=[m]_k=0\), proving
+the induction. Thus \(g=[a]_h=-[d]_h\ne0\). At \(2h\) we obtain
+\[
+ y^b f=g^2,\qquad f=[c+m]_{2h}.
+\]
+Finally, \([y^b][S]_{2h+1}=0\). In~\eqref{eq:s3}, \(m+2c\) starts
+at degree at least \(2h+1\) and has zero constant term in \(y\),
+while \(cm\) starts at degree at least \(4h\). Equation
+\eqref{eq:three-close} at degree \(2h+1\) gives \(\cl(f)=0\).
+Lemma~\ref{lem:square} contradicts \(g\ne0\). This proves rigidity
+for three copies.

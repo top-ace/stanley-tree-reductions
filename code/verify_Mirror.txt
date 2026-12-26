@@ -1,0 +1,15 @@
+Direct edge-subset enumeration: c=0..3, g=1..4; c=4..5, g=1..3
+asymmetric  kernels= 30 raw_graphs=  212 ordered_triples=  428
+edge        kernels=  1 raw_graphs=   22 ordered_triples=   74
+mirror      kernels=  9 raw_graphs=   86 ordered_triples=  218
+same        kernels= 17 raw_graphs=  166 ordered_triples=  426
+Tail checks by rooted expansion, cross-checked against direct edge subsets
+g=1 roots=   1 candidate_pairs=     1 nontrivial_high_matches=  0 large_caps=  0 descents= 0 double_marks=   0
+g=2 roots=   1 candidate_pairs=     1 nontrivial_high_matches=  0 large_caps=  0 descents= 0 double_marks=   0
+g=3 roots=   2 candidate_pairs=     3 nontrivial_high_matches=  0 large_caps=  1 descents= 0 double_marks=   0
+g=4 roots=   4 candidate_pairs=    10 nontrivial_high_matches=  0 large_caps=  2 descents= 0 double_marks=   0
+g=5 roots=   9 candidate_pairs=    45 nontrivial_high_matches=  1 large_caps=  6 descents= 0 double_marks=  22
+g=6 roots=  20 candidate_pairs=   210 nontrivial_high_matches=  1 large_caps= 13 descents= 0 double_marks=  22
+g=7 roots=  48 candidate_pairs=  1176 nontrivial_high_matches=  7 large_caps= 37 descents= 0 double_marks= 154
+g=8 roots= 115 candidate_pairs=  6670 nontrivial_high_matches=  9 large_caps= 86 descents= 0 double_marks= 198
+All finite checks passed.

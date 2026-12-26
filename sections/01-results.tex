@@ -1,0 +1,176 @@
+\section{The four reductions}\label{sec:results}
+
+Stanley asked whether the chromatic symmetric function distinguishes
+trees~\cite{Stanley}. For a tree \(T\) of order \(n\ge1\), let
+\(\comp(T-D)\) denote the components left after deleting an edge set
+\(D\). The \(U\)-polynomial of Noble and Welsh~\cite{NW} specializes to
+\begin{equation}\label{eq:U}
+ U_T=\sum_{D\subseteq E(T)}\ \prod_{C\in\comp(T-D)}p_{|C|}
+ \quad\in\quad \ringP .
+\end{equation}
+Here \(|C|\) counts vertices and the independent \(p_i\) have weight
+\(i\). For \(\lambda\vdash n\), the coefficient of
+\(p_\lambda=\prod_{s\in\lambda}p_s\) counts cuts of that type.
+Inclusion--exclusion over monochromatic edges gives the corresponding
+power-sum coefficient of the chromatic symmetric function by multiplying
+by \((-1)^{n-\ell(\lambda)}\), since a spanning forest with
+\(\ell(\lambda)\) components has \(n-\ell(\lambda)\) edges.
+
+Call two nonisomorphic trees with the same \(U\) a \emph{counterexample
+pair}. Our first two results recognize a construction on either member
+and reduce the pair to a strictly smaller one. The last two identify
+extra data that force isomorphism.
+
+\noindent\textit{Collaboration and verification.}
+The author worked with language models on the proofs, formalization
+and manuscript. Lean 4.36.0 verifies all four main theorems and their
+finite graph interfaces (100\% coverage, 0 \lean{sorry}). Kernel replay
+with \lean{leanchecker} passed for 135/135 modules.
+
+\subsection{Equal subdivisions}
+For \(b\ge2\), let \(S_b(R)\) replace every edge of \(R\) by a path of
+\(b\) edges, using new, mutually disjoint sets of internal vertices.
+Assume \(n=b(m-1)+1\), \(m\ge1\). Set \(P_b=[p_1p_b^{\,m-1}]U_T\).
+Let \(C_b\) count one-edge cuts with a side of order divisible by \(b\).
+At most one side qualifies, so \(C_b\) is a sum of two-part coefficients.
+
+\clearpage
+\begin{theorem}[Equal subdivision]\label{thm:sub}
+We have \(T\cong S_b(R)\) for some tree \(R\) precisely when
+\[
+ C_b=2(m-1)\qquad\text{and}\qquad P_b=m .
+\]
+If \(j\) is any part of \(\lambda\vdash m\), remove one copy of \(j\),
+multiply every remaining part by \(b\), and adjoin \(b(j-1)+1\).
+For the resulting partition \(\mu\vdash n\),
+\begin{equation}\label{eq:inverse}
+ [p_\lambda]U_R=\frac{[p_\mu]U_T}{m_j(\lambda)},
+\end{equation}
+where \(m_j(\lambda)\) is the multiplicity of \(j\). This includes \(j=1\).
+No nontrivial equal subdivision occurs in a counterexample pair of least order.
+\end{theorem}
+
+\subsection{Uniform rooted products}
+For a rooted tree \(B\) of order \(b\) let \(E_B(y)\) be the sum in~\eqref{eq:U} with
+the factor of the root component of order \(i\) replaced by \(y^i\).
+Let \(\cl\) be linear over the coefficient ring, with
+\(\cl(y^i)=p_i\) for \(i\ge1\), and put
+\begin{equation}\label{eq:q}
+ q_j=\cl(E_B^j),\qquad
+ \pi_b(p_i)=
+ \begin{cases}p_{i/b}&b\mid i,\\0&b\nmid i.\end{cases}
+\end{equation}
+We apply \(\cl\) only to polynomials with zero constant term.
+
+The rooted product \(H\prodB B\) places one copy of \(B\) at every vertex
+of \(H\) and joins the roots according to the edges of \(H\).
+This product goes back to Godsil and McKay~\cite{GM}. Orellana and
+Tomba~\cite[Proposition 4.7 and Theorems 4.10--4.11]{OT} give the
+isomorphism property, a substitution formula, and the equivalence of
+chromatic symmetric function equality before and after a fixed rooted
+product of trees. We address recognition with no product decomposition
+supplied for the input.
+
+For a tree \(K\) with two designated vertices \(s,t\), let \(K[A,D]\)
+join the roots of two disjoint copies of rooted trees \(A,D\) by an
+edge to \(s,t\), respectively. The two vertices of \(K\) may coincide.
+For an empty core we join the roots of \(A,D\) by one edge.
+
+\begin{theorem}[Rooted products and two tails]\label{thm:prod}
+Let \(B\) be a rooted tree of order \(b\ge2\) and \(|T|=Nb\), \(N\ge2\).
+Then
+\begin{equation}\label{eq:membership}
+ U_T\in\Q[q_1,q_2,\ldots]
+ \quad\Longleftrightarrow\quad
+ T\cong H\prodB B\ \text{ for some tree }H\text{ of order }N .
+\end{equation}
+In this case
+\(U_T=U_H(q_1,q_2,\ldots)\) and \(U_H=\pi_b U_T\). At a prescribed
+block order \(b\), the unrooted polynomial determines the only possible
+rooted block by the truncated equation
+\begin{equation}\label{eq:root}
+ P(0)=1,\quad \deg P<b,\qquad
+ P(t)^N\equiv\sum_{r=0}^{b-1}t^r\,\pd{Nb-r}U_T \pmod {t^b}.
+\end{equation}
+The candidate \(y^bP(1/y)\) must be a true rooted polynomial and the
+full substitution must hold. These checks suffice. A nontrivial rooted
+product cannot occur in a counterexample pair of least order.
+
+More generally, let \(A,D,B\) be rooted trees of the same positive order.
+For any fixed core as above,
+\begin{equation}\label{eq:twoorient}
+ U_{K[A,D]}+U_{K[D,A]}=2U_{K[B,B]}
+ \quad\Longrightarrow\quad A\rootiso B\ \text{and}\ D\rootiso B .
+\end{equation}
+Here \(\rootiso\) denotes a root-preserving isomorphism. If an
+automorphism of \(K\) interchanges the two designated vertices, the single
+equality \(U_{K[A,D]}=U_{K[B,B]}\) suffices. This also holds for the
+empty core.
+\end{theorem}
+
+\subsection{Changing a single attachment}
+Write \(\partial_T S\) for the edges with just one endpoint in \(S\).
+Use the univariate polynomial
+\begin{equation}\label{eq:A}
+ A_T(z)=\sum_{\substack{\varnothing\ne S\subseteq V(T)\\ T[S]\ {\rm connected}}}
+ z^{|S|}(2/3)^{|\partial_T S|}.
+\end{equation}
+A \emph{bag} is a multiset of rooted isomorphism types. For a rooted
+tree \(R\), write \(R+\bag X\) for the tree obtained by joining the root
+of \(R\) to the root of each member of \(\bag X\) by a new edge.
+
+\begin{theorem}[One deletion or replacement]\label{thm:card}
+For any leaf \(v\) of \(T\), the difference \(A_T-A_{T-v}\)
+determines \((T,v)\) up to rooted isomorphism. In particular,
+if \(U_T=U_{T'}\) and \(n\ge2\), then \(T\cong T'\) if and only if
+there are leaves \(v,w\) with \(A_{T-v}=A_{T'-w}\).
+The isomorphism can be chosen to send \(v\) to \(w\).
+
+More generally, fix distinct bags \(\bag X,\bag Y\), either possibly empty.
+Then \(A_{R+\bag X}-A_{R+\bag Y}\) determines the rooted tree \(R\).
+Thus if \(R+\bag X\) and \(R'+\bag X\) have equal \(U\), then
+\[
+ A_{R+\bag Y}=A_{R'+\bag Y}\quad\Longleftrightarrow\quad R\rootiso R'.
+\]
+Equivalently, the original trees admit an isomorphism matching the hosts.
+\end{theorem}
+
+\subsection{Three adjacent attachment vertices}
+A centroid is a vertex whose deletion leaves every component of order at
+most \(n/2\). Suppose the largest branch order is \(a<n/2\) and is attained
+exactly twice. Mark the centroid and its neighbor in each of these two
+branches. Deleting the three marked vertices leaves a bag at each of
+them. Each remaining tree is rooted at the vertex incident to its
+former attachment edge. Write these bags as \(\bag A,\bag F,\bag G\),
+with \(\bag A\) central. Their multiset sum is the \emph{pool}
+\(\mathcal P\). For a bag \(\mathcal D\), write
+\(\wt(\mathcal D)=\sum_{R\in\mathcal D}|R|\).
+
+\begin{theorem}[Two largest branches]\label{thm:twin}
+Let \(T,T'\) have equal \(U\). The property of having exactly two largest
+centroid branches of order \(a<n/2\) is determined by \(U\). In this
+case the two trees are isomorphic if
+\begin{equation}\label{eq:threshold}
+ g=\wt(\mathcal P\cap\mathcal P')\ \ge\ a-4 ,
+\end{equation}
+where the intersection takes the smaller multiplicity of each rooted type.
+If both pools contain the same number of branches, \(g\ge a-5\)
+suffices. More generally, if the absolute difference of their
+cardinalities is \(h>0\), it suffices that \(g+h\ge a-3\).
+
+For any three-vertex path carrying bags, suppose the two end bags have
+equal mass in each realization. Given the full pool and \(U\), all three
+bags are determined up to exchanging the ends. No central bag or bound
+on its mass is required.
+\end{theorem}
+
+The intersection in~\eqref{eq:threshold} is an additional hypothesis
+on the two actual trees. The companion preprint~\cite{YanM3} treats
+the case of at least three edges of maximum split size.
+
+The proof of Theorem~\ref{thm:twin} also identifies the information
+lost by retaining only certain shifted evaluations. In that reduced
+test, \(a-4\) is the exact common mass needed to identify the pool
+for every \(a\ge6\). A family at \(a-5\) has distinct full cut
+polynomials. Proposition~\ref{prop:switch} gives exact thresholds
+at each cardinality difference for a variable cut weight.

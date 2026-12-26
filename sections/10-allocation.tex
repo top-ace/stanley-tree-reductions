@@ -1,0 +1,178 @@
+\section{Two largest branches and a common pool}\label{sec:allocation}
+
+We prove Theorem~\ref{thm:twin}. Here \(m\) denotes the order called
+\(a\) in the statement, and \(\gamma\) denotes the common mass called
+\(g\). This leaves the lower-case letters \(a,f,g\) available for the
+three bag polynomials.
+
+\subsection{Recognizing the domain}
+For each edge take the smaller of its two side orders, including ties.
+The largest entry of this multiset must be \(m<n/2\) with multiplicity
+two. This condition is also sufficient. To see it, root at a centroid.
+Such a vertex exists by moving into a branch larger than half the
+tree whenever one exists. After a move the largest branch order
+strictly decreases. All far sides now have order at most \(n/2\), and
+any edge strictly inside a centroid branch has far side smaller than
+that branch. Hence a maximum is attained exactly at the edges to
+largest branches. The strict inequality ensures the centroid is
+unique, since moving into any branch leaves more than half the tree
+on the other side.
+
+The multiset just used is the two-part row of \(U_T\), counting each
+cut once. One must test for a balanced edge before accepting a strict
+maximum. For example, the six-vertex path gives \(1,1,2,2,3\).
+Equivalently, put \(\phi_j(p_i)=2\cdot\ind{i\ge j}\). For \(0<m<n/2\)
+the domain is certified by
+\begin{equation}\label{eq:cert}
+ \phi_{m+1}(U_T)=2,\qquad \phi_m(\pd{n-m} U_T)=4 .
+\end{equation}
+The first equality excludes a cut with both sides larger than \(m\).
+Indeed, any nonempty cut leaving all blocks larger than \(m\)
+would give such a one-edge cut. In the second equality the marked block has order \(n-m>m\)
+and thus contains the centroid. Its complement has order \(m\), so
+the specialization requires the complement to form one block.
+The cuts counted are exactly the single edges to branches of order
+\(m\). Each contributes \(2\), which proves the equivalence.
+
+\clearpage
+\subsection{Reading one extra coefficient}
+For a bag \(\mathcal D\), put
+\[
+ B_{\mathcal D}(X,Y)=\prod_{R\in\mathcal D}(Y+F_R(X,Y)).
+\]
+In this section write \(a=B_{\mathcal A}\), \(f=B_{\mathcal F}\),
+\(g=B_{\mathcal G}\), \(G=afg=B_{\mathcal P}\). For the next argument
+specialize at \(Y=3\). These are monic integral polynomials in \(X\),
+and every bag has value \(1\) at \(X=-2\) by~\eqref{eq:branchfactor}.
+Primes on bag polynomials indicate the second tree.
+
+\begin{lemma}[The endpoint row]\label{lem:endpoint}
+Define a substitution \(\psi_m\) on the labels by
+\[
+ \psi_m(p_i)=3(-2)^{i-1}-3\cdot\ind{i=m}.
+\]
+Then for a tree in the domain above,
+\begin{align}
+ \psi_m(\pd j U_T)&=[X^j]X^3G &&(j>m),\label{eq:over}\\
+ \psi_m(U_T)&=12-3[X^m]X^3G . \label{eq:endpoint}
+\end{align}
+\end{lemma}
+\begin{proof}
+The unaltered specialization \(p_i=3(-2)^{i-1}\) sends the ordinary
+polynomial of every tree to \(3\). Each largest arm has order \(m\),
+so subtracting \(3\) from \(p_m\) kills its ordinary polynomial.
+The two open arm polynomials and all the smaller factors are
+unaffected. Equation~\eqref{eq:open} at the centroid therefore gives
+\(\psi_m(E_T)=X^3G\). Marking above \(m\) proves~\eqref{eq:over}.
+
+To close the root component, let \(P=\psi_m(E_T)\). Its constant term
+is zero. Applying the same substitution to the closing label gives
+\[
+ \psi_m(U_T)=-\tfrac32 P(-2)-3[X^m]P .
+\]
+Since \(P(-2)=(-2)^3\), this is~\eqref{eq:endpoint}.
+\end{proof}
+
+\proofpart{Recovering the pool}
+The high rows alone give \(\deg X^3(G-G')\le m\). The endpoint
+row improves this to
+\begin{equation}\label{eq:strongtail}
+ \deg X^3(G-G')<m.
+\end{equation}
+Factor off the true common bag. With
+\(C=B_{\mathcal P\cap\mathcal P'}(X,3)\), write
+\(G=CR,\ G'=CR'\). We have \(\deg C=\gamma\) and
+\(R(-2)=R'(-2)=1\). A nonzero difference \(R-R'\) has degree at
+least one. Thus \(G\ne G'\) would imply
+\[
+ m>\deg X^3(G-G')\ \ge\ 3+\gamma+1 .
+\]
+When \(\gamma\ge m-4\) this is impossible. Lemma~\ref{lem:integral}
+at \((3,1)\) identifies the complete multisets \(\mathcal P,\mathcal P'\).
+The two units of improvement over the direct common-factor bound
+come from~\eqref{eq:endpoint} and the common evaluation at \(-2\).
+
+\begin{example}[The endpoint carries information]\label{ex:endpoint}
+Use parentheses for a root with the listed children and let
+\(o=()\) be a leaf. Put \(d=(o)\), \(s=(o,o)\), \(u=(s)\),
+and \(v=(o,d)\). Take an empty central bag on each side. The two
+pairs of end bags
+\[
+ \big(\{o,o,d\},\{u\}\big)
+ \quad\text{and}\quad
+ \big(\{o,s\},\{v\}\big)
+\]
+give eleven-vertex trees with \(m=5,\ \gamma=1\).
+At \(Y=3\) the difference of their pool products, in the displayed
+order, is \(9(X+2)(X+3)\). The rows in~\eqref{eq:over} agree.
+The shifted values in~\eqref{eq:endpoint} are \(-1392\) and \(-1365\).
+Thus even at the threshold the extra row can be needed by this test.
+\end{example}
+
+\clearpage
+\subsection{Allocating the three bags simultaneously}
+Assume the pool is known. At this stage no upper bound is imposed on
+a central branch. Only equality of the two end masses within each
+tree is required. Return to the indeterminate \(Y\).
+The connected sets avoiding all three hosts contribute
+\[
+ R_{\mathcal P}=\sum_{D\in\mathcal P}
+       \big(C_D(X,Y)+(Y-1)F_D(X,Y)\big)
+\]
+to~\eqref{eq:boundary}. Each such set stays in one branch, and its
+boundary increases by one if it contains that branch's root.
+
+The remaining sets meet the three-host path in a nonempty interval.
+Grouping intervals by their position gives
+\begin{equation}\label{eq:H}
+ H=\frac{C_T(X,Y)-R_{\mathcal P}}{X}
+   =Y^2a+Y(f+g)+XYa(f+g)+X^2afg .
+\end{equation}
+The four terms come from the central vertex alone, one end alone,
+two consecutive vertices, and all three vertices, respectively.
+Both \(H\) and \(G\) are known. Set \(K=(H-X^2G)/Y\).
+Then
+\begin{equation}\label{eq:joint}
+ K=Ya+(1+Xa)(f+g),\qquad
+ \boxed{XK+Y=(1+Xa)\big[Y+X(f+g)\big]} .
+\end{equation}
+
+Specialize at \(Y=3\) and work in \(\Z[X]\). If the end bags have
+mass \(k\), the factor \(3+X(f+g)\) has leading coefficient \(2\),
+constant term \(3\), and reduction \(2X^{k+1}\) modulo \(3\).
+It is primitive and Eisenstein at \(3\), hence prime. It cannot
+divide any factor \(1+Xa'\), whose constant term is \(1\).
+Comparing two realizations of~\eqref{eq:joint}, the two prime
+factors must be associates. Their common leading coefficient fixes
+the unit. We recover \(f+g\), and cancellation gives \(a\). The
+product \(fg=G/a\) now determines the unordered pair together with
+the sum, since
+\[
+ (f-f')(f-g')=f^2-f(f'+g')+f'g'=0 .
+\]
+Lemma~\ref{lem:integral} recovers all three bags with their multiplicities.
+\hfill\qedsymbol
+
+\begin{remark}
+The only inputs used in this allocation are the two univariate
+polynomials \(G(X,3)\) and \(C_T(X,3)\). The first recovers the pool
+by Lemma~\ref{lem:integral}, so it determines \(R_{\mathcal P}(X,3)\).
+When comparing two trees in the domain of Theorem~\ref{thm:twin}
+whose pools satisfy~\eqref{eq:threshold}, equality of the observations
+in~\eqref{eq:over} and~\eqref{eq:endpoint} implies equality of
+\(G(X,3)\). For these trees, agreement of the shifted observations
+and of \(C_T(X,3)\) therefore forces isomorphism.
+
+Neither the end mass \(k\) nor the central mass is needed as input.
+In fact the constant terms in~\eqref{eq:joint} distinguish the two
+factors even when some of the branches coincide. There is precisely
+one irreducible factor with constant term divisible by \(3\), up to
+sign, since \(1+Xa\) has constant term \(1\). Its degree is \(k+1\).
+The argument also works for empty end bags, when this factor is
+\(3+2X\). This explains the use of the prime \(3\) in this step.
+\end{remark}
+
+\clearpage
+
+\input{sections/10b-residual}
+\input{sections/10c-switch}

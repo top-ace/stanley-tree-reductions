@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=153mm,textheight=226mm,headheight=15pt,
+            headsep=15pt,footskip=28pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor}
+\definecolor{ink}{RGB}{27,63,87}
+\definecolor{rulegray}{RGB}{148,162,171}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={Four structural reductions for the chromatic symmetric function of a tree},
+  pdfauthor={Shuhao Yan},
+  pdfsubject={Cut polynomials and tree reconstruction, December 26, 2026, v1.0.0},
+  pdfkeywords={chromatic symmetric function, trees, reconstruction, Lean 4.36.0}]{hyperref}
+\urlstyle{same}
+\makeatletter
+\def\ps@articlehead{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\normalfont\small\sffamily
+    \color{ink}Tree cut polynomials\hfil\rightmark}%
+    \vskip4pt{\color{rulegray}\hrule height.35pt}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\normalfont\small\thepage\hfil}%
+  \let\@evenfoot\@oddfoot
+  \def\sectionmark##1{\markright{\thesection\enspace ##1}}%
+  \def\subsectionmark##1{}}
+\makeatother
+\pagestyle{articlehead}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=7000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\ringP}{\Q[p_1,p_2,\ldots]}
+\newcommand{\cl}{\mathcal J}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\comp}{\mathcal C}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\co}[1]{\left[#1\right]}
+\newcommand{\pd}[1]{\partial_{p_{#1}}}
+\newcommand{\rootiso}{\cong_{\mathrm r}}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\prodB}{\circ}
+\newcommand{\bag}[1]{\mathcal{#1}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\proofpart}[1]{\par\medskip\noindent\textit{#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Four structural reductions for the\\[3pt]
+chromatic symmetric function of a tree\par}
+\vspace{9pt}
+{\large\bfseries Shuhao Yan\par}
+\vspace{3pt}
+Nankai University, Tianjin, China\par
+{\small
+\href{https://orcid.org/0009-0002-6707-6889}{ORCID 0009-0002-6707-6889}\par
+\href{mailto:topaace@gmail.com}{\texttt{topaace@gmail.com}}\enspace
+\textperiodcentered\enspace
+\href{mailto:2612088@mail.nankai.edu.cn}{\texttt{2612088@mail.nankai.edu.cn}}\par}
+\vspace{3pt}
+December 26, 2026 \textperiodcentered\ v1.0.0\par
+\end{center}
+\begin{abstract}
+Two integers from a tree's cut polynomial recognize equal subdivisions,
+and a marked-part formula recovers the original polynomial. For rooted
+products, membership in a substitution algebra forces a decomposition
+whose rooted block is recovered by a truncated root. Both reductions
+preserve nonisomorphism in pairs with equal cut polynomials. We also
+recover a tree with a marked leaf from the change in a univariate
+connected-set polynomial upon deleting that leaf. Finally, consider
+two trees with equal cut polynomials in which exactly two centroid
+branches attain the maximum order \(a\). The trees are isomorphic
+if their branch pools at three vertices have common mass at least
+\(a-4\), or \(a-5\) for pools of equal cardinality.
+\end{abstract}
+
+\input{sections/01-results}
+\input{sections/02-roots}
+\input{sections/03-subdivision}
+\input{sections/04-tiling}
+\input{sections/05-windows}
+\input{sections/06-three}
+\input{sections/07-tails}
+\input{sections/08-candidate}
+\input{sections/09-cards}
+\input{sections/10-allocation}
+\input{sections/11-verification}
+\input{references}
+\end{document}

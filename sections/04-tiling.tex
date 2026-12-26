@@ -1,0 +1,90 @@
+\section{From a subalgebra to a decomposition}\label{sec:tiling}
+
+We begin the proof of Theorem~\ref{thm:prod}. A vertex of the
+skeleton is called a \emph{port} when viewed as the root of its copy.
+It is useful to allow a different rooted tree \(B_i\) of order \(b\)
+at each vertex \(i\) of a tree \(H\). Denote the resulting tree by \(T\)
+and put \(E_i=E_{B_i}\). For \(S\subseteq V(H)\) set
+\[
+ W_S=\prod_{i\in S}E_i,\qquad V_S=\cl(W_S)\quad(S\ne\varnothing).
+\]
+When adding or deleting indices in a subscript we use ordinary set
+operations on vertices. Repeated rooted types keep their separate
+indices.
+
+\begin{lemma}\label{lem:product}
+For this construction,
+\begin{equation}\label{eq:product}
+ U_T=\sum_{D\subseteq E(H)}\ \prod_{S\in\comp(H-D)} V_S,\qquad
+ \pi_b U_T=U_H.
+\end{equation}
+In particular, for a uniform decoration \(B\), one has
+\(U_{H\prodB B}=U_H(q_1,q_2,\ldots)\).
+\end{lemma}
+\begin{proof}
+Cut the skeleton edges first. Within each remaining skeleton component,
+the open blocks of its copies merge into a single component. Closing
+that component accounts for \(V_S\). An internal cut in any copy leaves
+a component off its port of order less than \(b\). Thus projection
+keeps exactly the cuts that use only skeleton edges.
+\end{proof}
+
+Write \(E=E_B\) for the prescribed decoration. In \(E^j\), all terms
+except \(y^{bj}\) contain some \(p_i\) with \(i<b\). It follows that
+\(\pi_b(q_j)=p_j\). The \(q_j\) are algebraically independent, and
+membership in~\eqref{eq:membership} forces the \emph{specific} identity
+\begin{equation}\label{eq:full}
+ U_T=(\pi_b U_T)(q_1,q_2,\ldots).
+\end{equation}
+We now start with an arbitrary \(T\) of order \(Nb\) satisfying this
+identity. We first obtain the geometry needed for~\eqref{eq:product}.
+
+\begin{lemma}[A unique partition with a single port per block]\label{lem:tile}
+The tree \(T\) has a unique partition into \(N\) connected sets of order
+\(b\). In each set all edges to other sets are incident to one vertex.
+\end{lemma}
+\begin{proof}
+Root \(T\) arbitrarily. Mark the edges with far side divisible by \(b\)
+and let \(d\) be their number. Because the total is divisible by \(b\),
+the same edges would be marked from any root. A cut produces only
+blocks of order divisible by \(b\) if and only if it uses a subset of
+these edges. One direction follows by taking unions of blocks. For
+the other, subtract the outgoing far sides from the incoming far side
+of each block, using the full order at the root.
+
+Set \(F=\pi_b U_T\). It has weight \(N\) and the preceding count gives
+\(F(x,x,\ldots)=x(1+x)^d\). Under \(p_i=x\) for every \(i\), we have
+\[
+ U_T=x(1+x)^{Nb-1},\qquad
+ E(1)=(1+x)^{b-1},\qquad q_j=x(1+x)^{j(b-1)} .
+\]
+Each cut edge supplies a factor \(x\) when the root component is left
+unmarked. Applying~\eqref{eq:full} and using the weight of \(F\) gives
+\[
+ x(1+x)^{Nb-1}=x(1+x)^{d+N(b-1)} .
+\]
+Hence \(d=N-1\). Cutting all marked edges gives \(N\) positive
+multiples of \(b\) summing to \(Nb\), so each equals \(b\).
+Any other such cut must use the very same edges.
+
+No two-part term \(p_i p_{Nb-i}\) with both indices greater than
+\(b\) and neither divisible by \(b\) can occur in~\eqref{eq:full}.
+Indeed, a monomial of \(q_j\) with no label below \(b\) is just its
+term \(p_{bj}\). If two different vertices of one block met other
+blocks, any edge on their internal path would separate an entire
+outside block on each side, together with a nonempty proper part of
+the given block. It would produce precisely a forbidden term, with
+positive coefficient in \(U_T\). Finally \(N\ge2\) ensures that every
+block meets some other block.
+\end{proof}
+
+Contract these blocks to a tree \(H\) and regard each block as rooted
+at its unique port. Lemma~\ref{lem:product} now applies. Since
+\(\pi_b U_T=U_H\), the remaining question has the following precise
+form. For an actual family \(B_i\) on a fixed \(H\), does
+\begin{equation}\label{eq:comparison}
+ U_T=U_{H\prodB B}
+\end{equation}
+force \(B_i\rootiso B\) at every vertex? We prove this separately for
+\(N\ge4\), \(N=3\), and \(N=2\). The last case follows from the
+more general two-tail assertion.

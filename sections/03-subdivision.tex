@@ -1,0 +1,130 @@
+\section{The subdivision test}\label{sec:subdivision}
+
+For \(m=1\), the one-vertex tree gives \((C_b,P_b)=(0,1)\) and
+the inverse is immediate. Take \(b,m\ge2\), \(n=b(m-1)+1\).
+Orient \(T\) away from a vertex \(v\). Call the side beyond an edge its
+\emph{far side}, and write \(a_v\) for the number of edges whose far
+side has order divisible by \(b\).
+
+\begin{lemma}\label{lem:perfect}
+We have \(a_v\le m-1\), and \(P_b\) is precisely the number of vertices
+at which equality holds.
+\end{lemma}
+\begin{proof}
+Delete all \(a_v\) edges. The order of each nonroot block is the order
+of the far side at its entering edge less the orders of the far sides
+at its outgoing cut edges. Thus it is a positive multiple of \(b\).
+The root block has positive order congruent to \(1\) modulo \(b\).
+This proves the bound. At equality \(v\) is isolated and all other blocks have order \(b\).
+
+Conversely, given a cut counted by \(P_b\), root at its unique singleton.
+The far side of every deleted edge is a union of entire \(b\)-blocks.
+There are \(m-1\) such edges and hence no other eligible edge. The root
+determines the cut uniquely.
+\end{proof}
+
+Call an equality vertex \emph{perfect}. Suppose first that \(P_b>0\)
+and fix a perfect vertex \(v\). Root each nonroot block at the point
+of entry from its parent. Inside a block \(D\), a far side has order
+\(s\) modulo \(b\), where \(s\) is the order below the edge within \(D\)
+and \(1\le s<b\). The opposite side is divisible by \(b\) precisely
+when \(s=1\). If \(\ell(D)\) counts the nonroot leaves \emph{within}
+the block, we obtain
+\begin{equation}\label{eq:leaves-blocks}
+ C_b=m-1+\sum_D\ell(D)\ \ge\ 2(m-1).
+\end{equation}
+Equality makes each \(D\) a path with its entry at one end.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(132,32)
+\linethickness{0.6pt}
+\put(6,15){\line(1,0){120}}
+\multiput(6,15)(12,0){11}{\makebox(0,0){\(\bullet\)}}
+\multiput(6,15)(60,0){3}{\makebox(0,0){\color{ink}\(\bigcirc\)}}
+\put(6,9){\makebox(0,0){\(v\)}}
+\put(66,9){\makebox(0,0){\(u\)}}
+\put(126,9){\makebox(0,0){\(w\)}}
+\put(12,15){\line(1,2){2}}
+\put(12,15){\line(-1,-2){2}}
+\put(72,15){\line(1,2){2}}
+\put(72,15){\line(-1,-2){2}}
+\put(12,22){\makebox(0,0){\(-1\)}}
+\put(60,22){\makebox(0,0){\(+1\)}}
+\put(72,22){\makebox(0,0){\(-1\)}}
+\put(120,22){\makebox(0,0){\(+1\)}}
+\linethickness{0.35pt}
+\put(18,4){\line(1,0){48}}
+\put(18,4){\line(0,1){2}}
+\put(66,4){\line(0,1){2}}
+\put(78,4){\line(1,0){48}}
+\put(78,4){\line(0,1){2}}
+\put(126,4){\line(0,1){2}}
+\put(42,0.9){\makebox(0,0){\small first block}}
+\put(102,0.9){\makebox(0,0){\small second block}}
+\end{picture}
+\caption{Moving the root for \(b=5\). A slash marks an entering edge.
+Only the entering and final edges of a block change the count. The
+circled vertices are perfect when every exit is at a terminal vertex.}
+\label{fig:walk}
+\end{figure}
+
+\proofpart{Recognition}
+Assume equality in~\eqref{eq:leaves-blocks}. Move the root from \(v\)
+toward a vertex \(w\). Only the edges on this route reverse their
+orientation. Each entering edge lowers the count by one. The last
+internal edge of its block raises it by one, and all intervening
+edges leave it unchanged. A block entered and left short of its
+terminal vertex incurs a loss which no subsequent block can repair.
+Thus each block contains at most one perfect vertex, its terminal one.
+If \(P_b=m\), every terminal vertex is perfect. Apply the route
+argument to the terminal vertex of each child block. It shows that
+every exit from its parent is terminal. Successive perfect vertices
+are therefore joined by paths of exactly \(b\) edges, including the
+edge entering the next block. Suppressing their internal vertices gives the
+required \(m\)-vertex tree.
+
+In the other direction, root \(S_b(R)\) at any old vertex. On a path
+replacing an edge with \(s\) old vertices beyond it, the far side at the
+\(i\)-th segment has order
+\begin{equation}\label{eq:segment}
+ bs+1-i,\qquad 1\le i\le b .
+\end{equation}
+Only the first and last segments contribute to \(C_b\). Each old vertex
+is perfect, and the preceding bound allows no additional perfect
+vertices. This proves the equivalence and identifies the old vertices
+intrinsically, including old vertices of degree two. In particular an
+isomorphism of two equal subdivisions descends to the original trees.
+
+\proofpart{The marked-part bijection}
+Fix \(j\in\lambda\) and form \(\mu\) as in Theorem~\ref{thm:sub}.
+Its unique part congruent to \(1\) modulo \(b\) singles out one
+component. Each component contains an old vertex. Indeed, a connected
+set of inserted vertices has size at most \(b-1\), so the only issue
+is the singleton when \(j=1\). An inserted singleton in position
+\(i\), \(1\le i<b\), leaves on one side \(bs-i\) vertices for some
+\(s\). This side could not be a union of the other components.
+
+No replacement path can be cut twice, since the portion between
+consecutive cuts would contain only inserted vertices. Root at any old
+vertex in the distinguished component. Every cut edge has a far side
+of order divisible by \(b\). By~\eqref{eq:segment} it is the first
+segment of its path. The corresponding cuts of \(R\) yield the
+partition \(\lambda\) with an actual component of order \(j\) marked.
+
+Conversely, given such a marked cut of \(R\), orient the cut edges
+away from the marked component in the quotient tree. Cut each
+replacement path at its first segment in that orientation. An old
+component of order \(s\) accounts for \(s+(b-1)(s-1)\) vertices
+internally. Each unmarked component also receives \(b-1\) inserted
+vertices from its incoming path, giving \(bs\) in all. The operations
+are inverse. The marked component can be chosen in \(m_j(\lambda)\)
+ways, which proves~\eqref{eq:inverse}.
+
+\proofpart{Strict descent}
+An equal-\(U\) rival satisfies the same two integer tests. The inverse
+formula gives equality of the two original cut polynomials.
+An isomorphism of the original trees would extend along every path.
+As \(b(m-1)+1>m\), this proves the last assertion of
+Theorem~\ref{thm:sub}. \hfill\qedsymbol

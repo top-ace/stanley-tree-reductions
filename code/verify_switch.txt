@@ -1,0 +1,4 @@
+Ranges: 0 <= h,k <= 12. Exclusively two arms, no central branches.
+Totals {'families': 169, 'direct_pairs': 8}
+PASS: symbolic agreement through the endpoint, first omitted row different.
+PASS: full U and C(X,3) separated for every independently enumerated pair.

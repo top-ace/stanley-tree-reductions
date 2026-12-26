@@ -1,0 +1,46 @@
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(144,65)
+\linethickness{0.57pt}
+% The same central route in both realizations.
+\multiput(37,49)(0,-34){2}{\line(1,0){80}}
+\multiput(37,49)(0,-34){2}{\line(-1,1){10}}
+\multiput(37,49)(0,-34){2}{\line(-1,-1){10}}
+\multiput(117,49)(0,-34){2}{\line(1,1){10}}
+\multiput(117,49)(0,-34){2}{\line(1,-1){10}}
+\multiput(53,49)(0,-34){2}{\line(0,1){12}}
+\put(53,49){\line(0,-1){12}}
+\put(117,49){\line(1,0){15}}
+\put(37,15){\line(-1,0){15}}
+\put(101,15){\line(0,1){12}}
+\newcommand{\vertex}{\makebox(0,0){\(\bullet\)}}
+\newcommand{\hostmark}{\makebox(0,0){\color{ink}\(\bigcirc\)}}
+\multiput(37,49)(16,0){6}{\vertex}
+\multiput(37,15)(16,0){6}{\vertex}
+\multiput(53,49)(16,0){3}{\hostmark}
+\multiput(53,15)(16,0){3}{\hostmark}
+\multiput(27,59)(100,0){2}{\vertex}
+\multiput(27,39)(100,0){2}{\vertex}
+\multiput(27,25)(100,0){2}{\vertex}
+\multiput(27,5)(100,0){2}{\vertex}
+\multiput(53,61)(0,-34){2}{\vertex}
+\put(53,37){\vertex}
+\put(132,49){\vertex}
+\put(22,15){\vertex}
+\put(101,27){\vertex}
+\put(7,49){\makebox(0,0){\(T\)}}
+\put(7,15){\makebox(0,0){\(T'\)}}
+\put(37,55){\makebox(0,0){\(d\)}}
+\put(101,55){\makebox(0,0){\(r\)}}
+\put(117,55){\makebox(0,0){\(e\)}}
+\put(37,21){\makebox(0,0){\(e\)}}
+\put(101,9){\makebox(0,0){\(s\)}}
+\put(117,21){\makebox(0,0){\(d\)}}
+\end{picture}
+\par\small
+\parbox{0.94\linewidth}{\textbf{The first pair, \(h=0\).}
+The three circled vertices are the hosts. After their deletion the
+two pools have exactly one common rooted branch, a single vertex.
+The displayed letters mark the roots of the larger branches and their
+distinguished subtrees.}
+\end{center}

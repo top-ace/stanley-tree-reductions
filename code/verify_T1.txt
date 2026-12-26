@@ -1,0 +1,24 @@
+T1 | Python 3.12.3 | networkx 3.7
+n = 2 {'trees': 1, 'masks': 2}
+n = 3 {'trees': 1, 'masks': 4, 'pairs': 1, 'roots': 3, 'true': 1, 'C_only': 0, 'P_only': 0}
+n = 4 {'trees': 2, 'masks': 16, 'pairs': 2, 'roots': 8, 'true': 1, 'C_only': 0, 'P_only': 0}
+n = 5 {'trees': 3, 'masks': 48, 'pairs': 6, 'roots': 30, 'true': 2, 'C_only': 2, 'P_only': 0}
+n = 6 {'trees': 6, 'masks': 192, 'pairs': 6, 'roots': 36, 'true': 1, 'C_only': 0, 'P_only': 0}
+n = 7 {'trees': 11, 'masks': 704, 'pairs': 33, 'roots': 231, 'true': 4, 'C_only': 11, 'P_only': 2}
+n = 8 {'trees': 23, 'masks': 2944, 'pairs': 23, 'roots': 184, 'true': 1, 'C_only': 0, 'P_only': 0}
+n = 9 {'trees': 47, 'masks': 12032, 'pairs': 141, 'roots': 1269, 'true': 5, 'C_only': 50, 'P_only': 8}
+n = 10 {'trees': 106, 'masks': 54272, 'pairs': 212, 'roots': 2120, 'true': 3, 'C_only': 21, 'P_only': 6}
+n = 11 {'trees': 235, 'masks': 240640, 'pairs': 705, 'roots': 7755, 'true': 8, 'C_only': 241, 'P_only': 45}
+n = 12 {'trees': 551, 'masks': 1128448, 'pairs': 551, 'roots': 6612, 'true': 1, 'C_only': 0, 'P_only': 0}
+n = 13 {'trees': 1301, 'masks': 5328896, 'pairs': 6505, 'roots': 84565, 'true': 18, 'C_only': 1630, 'P_only': 340}
+total exhaustive {'trees': 2287, 'masks': 6768198, 'pairs': 8185, 'roots': 102813, 'true': 45, 'C_only': 1955, 'P_only': 401}
+b = 2 2 <= m <= 10 {'expansions': 200, 'inverse': 10220, 'zero': 1975, 'repeated_positive': 1841, 'extra_j1': 4746}
+b = 3 2 <= m <= 8 {'expansions': 47, 'inverse': 1003, 'zero': 194, 'repeated_positive': 157, 'extra_j1': 532}
+b = 4 2 <= m <= 7 {'expansions': 24, 'inverse': 313, 'zero': 56, 'repeated_positive': 42, 'extra_j1': 187}
+b = 5 2 <= m <= 6 {'expansions': 13, 'inverse': 104, 'zero': 18, 'repeated_positive': 13, 'extra_j1': 66}
+b = 6 2 <= m <= 5 {'expansions': 7, 'inverse': 32, 'zero': 4, 'repeated_positive': 3, 'extra_j1': 24}
+b = 7 2 <= m <= 5 {'expansions': 7, 'inverse': 32, 'zero': 4, 'repeated_positive': 3, 'extra_j1': 24}
+b = 8 2 <= m <= 4 {'expansions': 4, 'inverse': 11, 'zero': 1, 'repeated_positive': 1, 'extra_j1': 9}
+b = 9 2 <= m <= 4 {'expansions': 4, 'inverse': 11, 'zero': 1, 'repeated_positive': 1, 'extra_j1': 9}
+b = 10 2 <= m <= 4 {'expansions': 4, 'inverse': 11, 'zero': 1, 'repeated_positive': 1, 'extra_j1': 9}
+PASS {'trees': 2287, 'masks': 6768198, 'pairs': 8185, 'roots': 102813, 'true': 45, 'C_only': 1955, 'P_only': 401, 'expansions': 310, 'inverse': 11737, 'zero': 2254, 'repeated_positive': 2062, 'extra_j1': 5606}

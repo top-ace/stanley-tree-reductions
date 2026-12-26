@@ -1,0 +1,7 @@
+# Keep text digests stable across operating systems.
+* text=auto eol=lf
+*.lean text eol=lf
+*.tex text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.zip binary

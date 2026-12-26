@@ -1,0 +1,42 @@
+Python 3.12.3 NetworkX 3.7
+All unlabelled free trees through 12 vertices, inclusive.
+n  free  rooted  two-max
+1 1 1 0
+2 1 1 0
+3 1 2 1
+4 2 4 0
+5 3 9 1
+6 6 20 1
+7 11 48 4
+8 23 115 4
+9 47 286 17
+10 106 719 17
+11 235 1842 75
+12 551 4766 95
+Equal shifted tail, different pools (11, 5, 1, (684, 597, 309, 93, 15, 1)) ((), (), ((),), (((), ()),)) ((), ((), ()), ((), ((),)))
+Products (81, 216, 468, 684, 597, 309, 93, 15, 1) (27, 171, 459, 684, 597, 309, 93, 15, 1)
+actual leaf cards: 5663
+broad fixed-pool pairs: 48
+connected sets: 247476
+cutoff tests: 4665
+different leaf responses without U: 3047
+different oriented bag responses without U: 149746
+distinct bag pairs, both trees of order <= 9: 149746
+distinct pools at or above threshold: 1151
+distinct pools at threshold exactly: 177
+distinct pools with equal high tail: 1
+edge sets: 1439303
+exact fixed-pool pairs: 44
+exactly two largest arms: 215
+false positives if balanced cuts ignored: 88
+free trees: 987
+free trees with >1 distinct deletion value: 942
+host decompositions: 43999
+one-cut classification: 987
+rooted trees: 7813
+six-vertex-path check: 1
+three-host allocations from two univariate inputs: 1686
+three-host decompositions: 1686
+two maxima certified by one-cut row: 215
+vertex sets: 2877619
+PASS

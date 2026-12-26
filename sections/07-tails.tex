@@ -1,0 +1,126 @@
+\section{Two tails on a fixed core}\label{sec:tails}
+
+We prove~\eqref{eq:twoorient}. Let the tails have order \(g\) and the
+core have order \(c\). Put \(A_*=E_A,\ D_*=E_D,\ E=E_B\), and define
+\[
+ \delta_A=A_*-E,\qquad \delta_D=D_*-E,\qquad
+ \sigma=\delta_A+\delta_D,\qquad \chi=A_*D_*-E^2 .
+\]
+Thus \(\chi=E\sigma+\delta_A\delta_D\).
+We induct on the common tail order, allowing the core to change.
+
+\subsection{The connected state}
+For nonempty \(K\), split the core along the path from its first port
+to its second. At each vertex of the path take that vertex and all
+branches off the path, rooted there. Let \(H(y)\) be the product of their
+open polynomials. It is monic of degree \(c\). At coincident ports
+the path has just one vertex. For a direct edge put \(H=1\).
+
+A component of order greater than \(g+c\) must contain both tail roots.
+In that state the path between the roots is kept. Such a component
+is obtained by joining the two open tail components to the open
+components on the path. Differentiating~\eqref{eq:twoorient} at any
+index \(s>g+c\) therefore gives \(2[y^s]H\chi=0\). It follows that
+\begin{equation}\label{eq:chi}
+ \deg_y\chi\le g .
+\end{equation}
+
+If \(\sigma=0\), Lemma~\ref{lem:root} proves the assertion. Otherwise
+set \(u=\max(\deg_y\delta_A,\deg_y\delta_D)\), so \(1\le u<g\).
+If \(2u\le g\), then \(\deg_y(E\sigma)\le g\), impossible because
+\(\sigma(0)=0\). Thus \(2u>g\). Set \(v=2u-g\) and \(k=g-u\).
+We have \(\deg_y\sigma\le v<u\). The two differences have opposite
+nonzero leading coefficients \(a,-a\) at degree \(u\).
+Comparison at degree \(2u\) in~\eqref{eq:chi} gives
+\begin{equation}\label{eq:peak}
+ [y^v]\sigma=a^2,\qquad 0<v<u .
+\end{equation}
+
+\subsection{The separated state}
+Let \(r\) be the largest order of any direct child subtree among the
+three rooted tails \(A,D,B\), with maximum zero for empty child bags.
+First suppose \(u>r\). We mark two different components of orders
+\(u,u+c\), taking the second derivative when \(c=0\).
+
+We verify which terms survive in the difference of the two sides
+of~\eqref{eq:twoorient}. A tail fragment missing its root has order at
+most \(r\). When the two roots are separated, marked components
+covering at most one root can thus use at most \(g+c\) vertices,
+whereas their required total is \(2u+c>g+c\). When the roots are
+together, a second marked component must be a pure core fragment.
+Fix the core cut and such a fragment of order \(i\). The difference
+for the component containing both roots is a coefficient of
+\(2H'(y)\chi(y)\), multiplied by the other fragment labels, with
+\(\deg_y H'\le c-i\). By~\eqref{eq:chi} it vanishes at index
+\(2u+c-i\). Two pure core marks are impossible by order.
+Consequently only marks on the two separate root components contribute.
+
+Keep the variables \(y,z\) for the first and second root components.
+The symmetric difference supplied by the tails is
+\[
+ D(y,z)= A_*(y)D_*(z)+D_*(y)A_*(z)-2E(y)E(z).
+\]
+Expanding and using~\eqref{eq:peak} shows that the highest total
+degree is \(2u\), with homogeneous part
+\begin{equation}\label{eq:topsym}
+ a^2\big(y^gz^v+y^vz^g-2y^uz^u\big).
+\end{equation}
+The corresponding open core factor has total degree at most \(c\).
+To attain \(c\), every core vertex must belong to one of the two marked
+components. Exactly one edge of the route between the roots is cut,
+including the two attachment edges among the possibilities.
+If the rooted path pieces have orders \(w_1,\ldots,w_t\) in order,
+put
+\[
+ I=\{0,w_1,w_1+w_2,\ldots,w_1+\cdots+w_t\}.
+\]
+These partial sums are distinct. The top core part is
+\(\sum_{i\in I} y^iz^{c-i}\). For coincident ports \(I=\{0,c\}\). For the direct edge \(I=\{0\}\).
+
+Both orders of the marks must be counted. Using~\eqref{eq:topsym},
+the total difference at the required sizes equals
+\begin{equation}\label{eq:contradiction}
+ a^2\big(\ind{k\in I}+\ind{c-k\in I}-4\big).
+\end{equation}
+A negative index is outside \(I\). For example, at \((u,u+c)\) the
+negative term uses \(i=0\), and the positive contribution needs
+\(i=u-v=k\). Reversing the indices uses \(c\) and \(c-k\).
+When the indices coincide both orders are still required.
+Expression~\eqref{eq:contradiction} is nonzero, contradicting
+\eqref{eq:twoorient}. This rules out \(u>r\).
+
+\subsection{Removing a common rooted piece}
+We now have \(r\ge u>g/2\). Each tail \(Z\in\{A,D,B\}\) has at
+most one direct child of order \(r\). Write
+\(W_Z=\pd r E_Z\). If no such child occurs, \(W_Z=0\). Otherwise
+\(W_Z\) is the open polynomial of the rooted tree left upon removing
+that child subtree. This follows from~\eqref{eq:open}, since the
+child factor is monic linear in \(p_r\) and all other factors are
+independent of \(p_r\).
+
+Let \(n_Z\in\{0,1\}\) indicate the presence of that child.
+Differentiation does not increase \(y\)-degree. Comparing the
+coefficient of \(y^{2g-r}\) in \(\pd r\chi\), which has degree at
+most \(g<2g-r\), gives \(n_A+n_D=2n_B\). The definition of \(r\)
+ensures at least one occurrence, so all three indicators are one.
+Moreover
+\[
+ \pd r\chi=E(W_A+W_D-2W_B)+W_A\delta_D+W_D\delta_A .
+\]
+The last two terms have degree at most \(g-r+u\le g\).
+The parenthesized sum has zero constant term, so it must vanish.
+Lemma~\ref{lem:root} shows that the three remaining rooted trees
+are isomorphic.
+
+Absorb the two copies of this common rooted tree into the core, using
+their roots as the new ports. For an initially empty core these two
+copies are joined by the original edge. In either case
+\eqref{eq:twoorient} holds for the new fixed core and tails of order
+\(r<g\). The induction hypothesis identifies the child subtrees.
+Attaching each to the common rooted piece proves~\eqref{eq:twoorient}.
+For \(g=1\) there was only one possible tail to begin with.
+
+An automorphism interchanging the ports identifies the two orientations.
+For the direct edge interchange of the two sides does the same. In
+particular~\eqref{eq:comparison} for \(N=2\) is the direct-edge case.
+This finishes the rigidity argument in all sizes.

@@ -1,0 +1,70 @@
+\clearpage
+\subsection{The exact saving at each cardinality difference}\label{sec:symbolic}
+
+Let \(h=\big||\mathcal P|-|\mathcal P'|\big|\). Put \(\eta(0)=2\)
+and \(\eta(h)=h\) for \(h>0\). Keep the cut weight \(w\) in
+Proposition~\ref{prop:residual} as an indeterminate. The observations
+are now the polynomials
+\[
+ \rho_m(U_T),\quad \rho_m(\pd j U_T)\ (j>m),\qquad
+ \rho_m(p_i)=w-\ind{i=m}\,w(1+w)^{m-1}.
+\]
+
+\begin{proposition}\label{prop:switch}
+Fix integers \(h,t\ge0\), \(m\ge\eta(h)+5\). Among pairs in the two-branch
+domain with cardinality difference \(h\) and common mass at least
+\(t\), equality of these observations forces equality of the pools
+for every pair if and only if
+\[
+ t+3+\eta(h)\ge m .
+\]
+The sufficient direction holds for all \(m\).
+\end{proposition}
+
+\begin{proof}
+The last nonzero marked row is at \(j=n\), so equality of the
+observations gives equal orders. The proof of
+Proposition~\ref{prop:residual} and its cardinality refinement use
+only these observations. This proves sufficiency. Once the pools
+agree, \(C_T(X,3)\) suffices to finish the allocation.
+
+For the converse put \(k=m-\eta(h)-5\), and write \(c=(o)\),
+\(d=(o,o)\). Choose two disjoint bags of equal mass \(\eta(h)+3\)
+as follows, writing \(jo\) for \(j\) leaves as before.
+\[
+\begin{array}{c|cc}
+ &\mathcal D&\mathcal E\\ \hline
+ h=0&\{c,d\}&\{o,(c,o)\}\\
+ h>0&\{d\}\uplus ho&\{((h+2)o)\}
+\end{array}
+\]
+Write \(P=\mathcal D\uplus ko,\ Q=\mathcal E\uplus ko\).
+Give \(T\) end bags \(P\uplus\{o\}\) and \(\{(Q)\}\), where \((Q)\)
+means one new root over the entire bag. Interchange \(P,Q\) to
+obtain \(T'\). Both central bags are empty. The new roots have
+order \(m-1\) and different child bags, so the intersection consists
+of exactly \(k+1\) leaves. The cardinality difference is \(h\).
+
+Write \(J=X+w,\ \beta=1+w\). By the recurrence for \(Q_D^*\),
+\[
+ B^*_{\mathcal D}-B^*_{\mathcal E}=w\beta^2
+ \begin{cases}
+ X(J-\beta)&h=0,\\
+ J^h-\beta^h&h>0 .
+ \end{cases}
+\]
+In the pool difference the two terms containing \(B_P^*B_Q^*\)
+cancel, leaving
+\[
+ X^3(B^*_{\mathcal P}-B^*_{\mathcal P'})
+  = X^3 w\beta^{m-2}J^{k+1}(B^*_{\mathcal D}-B^*_{\mathcal E}).
+\]
+Its degree in \(X\) is \(m-1\). Hence the high rows and the
+endpoint agree. At \(Y=3\), the contributions avoiding the hosts
+differ by \(-3X(B_P-B_Q)\). Subtracting~\eqref{eq:H} therefore gives
+\[
+ C_T(X,3)-C_{T'}(X,3)=3X(X+2)(X^2+X+1)(B_P-B_Q)\ne0
+\]
+by Lemma~\ref{lem:integral}. Thus \(U_T\ne U_{T'}\), and the common
+mass \(k+1=m-\eta(h)-4\) rules out every smaller threshold.
+\end{proof}

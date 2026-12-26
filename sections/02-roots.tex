@@ -1,0 +1,110 @@
+\clearpage
+\section{Rooted polynomials and marked blocks}\label{sec:roots}
+
+We allow the empty cut. Products over bags include all copies of every
+member.
+
+\subsection{The open component}
+For a rooted tree \(R\) let \(\ch(R)\) be the bag of branches at its
+root, rooted at the adjacent vertices. Define \(Q_R(y)=E_R(y)+U_R\).
+The edge to each child may be kept or deleted, so
+\begin{equation}\label{eq:open}
+ E_R(y)=y\prod_{D\in\ch(R)} Q_D(y),\qquad
+ U_R=\cl(E_R).
+\end{equation}
+Giving \(y\) weight one makes both \(E_R\) and \(Q_R\) homogeneous of
+weight \(|R|\). They are monic in \(y\) of degree \(|R|\).
+The coefficients of \(E_R\) use only labels \(p_i\) with \(i<|R|\),
+and \(E_R(0)=0\).
+
+\begin{lemma}[Rooted separation]\label{lem:root}
+Over either \(\Q\) or \(\Ftwo\), equality of the open polynomials of two
+rooted trees is equivalent to rooted isomorphism.
+Over \(\Q\), the identity \(E_A+E_D=2E_B\) forces \(A\rootiso D\rootiso B\).
+\end{lemma}
+\begin{proof}
+For a tree of order \(s\) the term \(p_s\) in \(U_R\) comes from the
+empty cut alone. In the polynomial ring on \(y\) and the labels,
+\(Q_R=p_s+L\), where \(L\) is independent of \(p_s\).
+Translation in \(p_s\) shows that \(Q_R\) is prime. By~\eqref{eq:open}
+the factorization of \(E_R/y\) recovers the child factors with their
+multiplicities. Monicity removes the unit ambiguity. Subtract the
+constant term in \(y\) from each factor and repeat on smaller trees.
+This also proves separation in characteristic two.
+For the last assertion reduce the integral identity modulo two.
+The first assertion gives \(A\rootiso D\), so the original identity
+over \(\Q\) gives \(E_A=E_B\).
+\end{proof}
+
+The rooted \(U\)-polynomial and its reconstruction property appear
+in Aliste-Prieto, de Mier and Zamora~\cite[Corollary 10]{AdMZ}.
+The characteristic-two argument is useful below because an average
+of two true rooted polynomials has very little freedom.
+
+\subsection{Marking before specializing}
+A derivative \(\pd j U_T\) chooses a component of order \(j\), then
+removes its label. In a second derivative the two choices are ordered
+and distinct. In particular the factor for two equal marks with
+multiplicity \(m\) is \(m(m-1)\).
+For a fixed connected vertex set \(S\), all its internal edges must be
+kept for it to be a block, and all its boundary edges must be deleted.
+All edges outside \(S\) are free. Consequently
+\begin{equation}\label{eq:derivative}
+ \pd j U_T
+  =\sum_{\substack{S\subseteq V(T),\ |S|=j\\T[S]\ {\rm connected}}}
+        \prod_{D\in\comp(T-S)} U_D .
+\end{equation}
+If \(T\) is rooted at \(v\) and every branch there has order less than
+\(j\), the marked block contains \(v\). Equation~\eqref{eq:derivative}
+then reads
+\begin{equation}\label{eq:high}
+ \pd j U_T=[y^j]E_{(T,v)}(y).
+\end{equation}
+
+For a parameter \(Y\) put \(p_i=Y(1-Y)^{i-1}\).
+On every nonempty tree the specialization of \(U\) is \(Y\), by the
+binomial theorem applied to the edges. Each component of \(T-S\)
+meets a connected \(S\) by exactly one edge. Thus
+\begin{equation}\label{eq:boundary}
+ C_T(X,Y):=\sum_{\substack{\varnothing\ne S\subseteq V(T)\\T[S]\ {\rm connected}}}
+ X^{|S|}Y^{|\partial_T S|}
+ =\sum_{j\ge1}X^j\,\left.\pd j U_T\right|_{p_i=Y(1-Y)^{i-1}} .
+\end{equation}
+Here \(C_T\) is \(X\) times the half-generalized degree polynomial with
+the variables in the corresponding order~\cite{AMWZ}. Its determination
+by the chromatic symmetric function also follows from results on the
+subtree polynomial~\cite{MMW,AMWZ}. The direct formula lets us alter one
+of the labels \emph{after} differentiation.
+
+Write \(F_R(X,Y)\) for the sum defining \(C_R\) restricted to sets
+containing the root. The same choices as in~\eqref{eq:open} give
+\begin{equation}\label{eq:branchfactor}
+ F_R=X\prod_{D\in\ch(R)}(Y+F_D),\qquad
+ \left.E_R(X)\right|_{p_i=Y(1-Y)^{i-1}}=F_R(X,Y).
+\end{equation}
+The value at \(X=1-Y\) of every factor \(Y+F_R\) is \(1\), by induction.
+
+\begin{lemma}[Two integral specializations]\label{lem:integral}
+For \((\alpha,\beta)=(2,3)\) or \((3,1)\), the product of the factors
+\(\alpha/\beta+F_R(X,\alpha/\beta)\) of a bag determines the bag.
+\end{lemma}
+\begin{proof}
+For \(s=|R|\) clear the scaling by writing
+\[
+ B_R(x)=\beta^s\big(\alpha/\beta+F_R(x/\beta,\alpha/\beta)\big)
+       =\alpha\beta^{s-1}+x\prod_{D\in\ch(R)}B_D(x).
+\]
+It is monic integral of degree \(s\), is \(x^s\) modulo the prime
+\(\alpha\), and has constant term of valuation one at \(\alpha\).
+Eisenstein's criterion and unique factorization therefore recover the
+factors from their product. The original product has degree equal to
+the mass of the bag, so the overall scaling is known. Subtraction of
+the constant term and division by \(x\) give the recursion down to
+the leaves.
+\end{proof}
+
+The use of Eisenstein's criterion to distinguish rooted trees has
+precedents in the rooted chromatic setting, including Loehr and
+Warrington~\cite{LW}. We use the two specializations for different
+purposes. The second makes the sum of two equal-degree monic products
+have leading coefficient prime to the chosen prime.

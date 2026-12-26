@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results or their formalization."
+title: "Four structural reductions for the chromatic symmetric function of a tree"
+version: "1.0.0"
+date-released: "2026-12-26"
+authors:
+  - family-names: Yan
+    given-names: Shuhao
+    affiliation: "Nankai University, Tianjin, China"
+    orcid: "https://orcid.org/0009-0002-6707-6889"
+url: "https://github.com/top-ace/stanley-tree-reductions"
+repository-code: "https://github.com/top-ace/stanley-tree-reductions"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - chromatic symmetric functions
+  - tree reconstruction
+  - rooted products
+  - Lean 4
+preferred-citation:
+  type: generic
+  title: "Four structural reductions for the chromatic symmetric function of a tree"
+  authors:
+    - family-names: Yan
+      given-names: Shuhao
+      affiliation: "Nankai University, Tianjin, China"
+      orcid: "https://orcid.org/0009-0002-6707-6889"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  url: "https://github.com/top-ace/stanley-tree-reductions"

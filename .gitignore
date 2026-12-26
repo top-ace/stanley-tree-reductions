@@ -1,0 +1,37 @@
+# LaTeX and Tectonic build products
+/build/
+/tmp/
+/fontcache/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Python environments, bytecode and test caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+*.egg-info/
+dist/
+
+# Lean and Lake local products
+.lake/
+.scratch/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.trace

@@ -1,0 +1,44 @@
+Four structural reductions for the chromatic symmetric function of a tree
+Copyright (c) 2026 Shuhao Yan
+December 26, 2026 · v1.0.0
+
+Manuscript and repository overview — CC BY 4.0
+------------------------------------------------
+The paper (main.pdf), all LaTeX sources (main.tex, references.tex and the
+files in sections/), the figures drawn in those sources, and the root
+README.md are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+When sharing or adapting this material, give appropriate credit to Shuhao Yan,
+provide a link to the license, and indicate any changes. The license terms
+are available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Verification software — MIT
+----------------------------
+The Lean development, the Python verification suite, the associated
+documentation and verification records in lean/ and code/, and the build
+scripts are distributed under the MIT License. Identical copies of the
+license are provided in lean/LICENSE and code/LICENSE. External dependencies
+retain their own licenses.
+
+MIT License
+
+Copyright (c) 2026 Shuhao Yan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

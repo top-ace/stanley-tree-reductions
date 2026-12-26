@@ -1,0 +1,9 @@
+2026-12-26T02:50:26+00:00
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+LEAN_NUM_THREADS=4
+$ lake --no-build build Mathlib.Algebra.BigOperators.Group.Multiset.Basic Mathlib.Algebra.Field.ZMod Mathlib.Algebra.MvPolynomial.Division Mathlib.Algebra.MvPolynomial.Funext Mathlib.Algebra.MvPolynomial.NoZeroDivisors Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.Algebra.Polynomial.Bivariate Mathlib.Algebra.Polynomial.Reverse Mathlib.Combinatorics.SimpleGraph.Acyclic Mathlib.Data.Finsupp.Multiset Mathlib.Data.Multiset.Bind Mathlib.Data.Multiset.Functor Mathlib.Data.Multiset.UnionInter Mathlib.Data.Nat.Prime.Int Mathlib.Data.QPF.Univariate.Basic Mathlib.RingTheory.Polynomial.Basic Mathlib.RingTheory.Polynomial.Eisenstein.Criterion Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+All targets up-to-date (4112 jobs).
+$ lake --wfail build
+Build completed successfully (4384 jobs).
+$ lake --no-build build
+All targets up-to-date (4384 jobs).

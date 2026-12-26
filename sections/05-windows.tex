@@ -1,0 +1,138 @@
+\section{Four or more blocks}\label{sec:windows}
+
+Assume \(N\ge4\) and~\eqref{eq:comparison}. In this section \(V=V(H)\)
+and \(L\) is the set of leaves of \(H\). Put \(W=W_V\) and
+\(W_{-i}=W_{V\setminus\{i\}}\), with a similar convention for two
+omitted indices. A subscript \(0\) on any expression denotes its value
+after replacing every \(E_i\) by \(E\) and every \(U_{B_i}\) by \(U_B\).
+Use \(\Delta Z=Z-Z_0\) and \(\deg=\deg_y\), with \(\deg 0=-\infty\).
+
+\subsection{What the derivatives read}
+All coefficients of the open polynomials use labels strictly below
+\(b\). For \(j\ge b\), differentiating a term of~\eqref{eq:product}
+therefore chooses a skeleton component \(S\) and replaces \(V_S\)
+by \([y^j]W_S\). This choice requires \(b|S|\ge j\). A further high
+derivative chooses a different skeleton component.
+
+\begin{lemma}\label{lem:rows}
+Put
+\[
+ M=\sum_{i\in L}W_{-i},\qquad
+ D=\sum_{\{i,j\}\subseteq L} W_{-i,-j},\qquad
+ K=W+\sum_{i\in L} U_{B_i} W_{-i},
+\]
+where the sum for \(D\) runs over two-element subsets. Then
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+ \deg\Delta W&\le (N-1)b, &\deg\Delta M&\le (N-2)b,\\
+ \deg\Delta K&\le (N-2)b, &\deg\Delta D&\le (N-3)b .
+ \end{aligned}
+\end{equation}
+For \(c+d=N,\ c,d\ge2\) and \(0\le r,s<b\), let
+\(i=bc-r,\ j=bd-s\). Then
+\begin{equation}\label{eq:double}
+ \pd i\pd j U_T =
+ \sum_{(S,T_1)} [y^i]W_S\, [y^j]W_{T_1},
+\end{equation}
+where the sum is over the ordered sides of single edges of \(H\) of
+orders \(c,d\), respectively.
+\end{lemma}
+\begin{proof}
+A mark \(j>(N-1)b\) uses all ports and reads \([y^j]W\).
+For \(j>(N-2)b\) it can also miss one port, which must then be a
+leaf of \(H\). Its copy contributes its entire ordinary polynomial.
+We obtain \([y^j]K\), and a second derivative in \(p_b\) gives
+\([y^j]M\), since \(\pd b U_{B_i}=1\). In~\eqref{eq:double} the two
+marks need at least \(c\) and \(d\) ports. These exhaust \(V\), so
+the marked blocks are the two sides of a single cut. If the sizes
+coincide, both orders occur in the sum.
+
+For \(j>(N-3)b\) we claim
+\begin{equation}\label{eq:triple}
+ \big(\pd b^{\,2}-2\pd{2b}\big)\pd j U_T=2[y^j]D .
+\end{equation}
+The notation \(\pd b^{\,2}\) means the second derivative in \(p_b\).
+The marked block of order \(j\) needs at least \(N-2\) ports, while
+the remaining marks use at least two. Hence the first block has
+exactly \(N-2\) ports. If the two omitted vertices are adjacent, they
+form a connected pair attached to the rest by a single edge. Cutting
+between them gives the contribution \(2\) from the two singleton
+marks. Keeping them together gives \(1\) from the \(2b\) mark.
+These contributions cancel. If they are nonadjacent, the complement
+is connected exactly when both are leaves. Only the first contribution
+survives. The argument distinguishes the first mark even for
+\(N=4,\ j=2b\). Comparing all these rows with the uniform tree proves
+the bounds.
+\end{proof}
+
+\subsection{First differences and the leaf calculation}
+Write \(\delta_i=E_i-E\). Suppose some \(\delta_i\ne0\) and put
+\[
+ u=\max_i\deg\delta_i,\qquad k=b-u,\qquad
+ x_i=[y^u]\delta_i,\qquad x(S)=\sum_{i\in S}x_i .
+\]
+Monicity and the zero constant terms give \(1\le u<b\).
+For every nonempty \(S\),
+\begin{equation}\label{eq:first}
+ \deg(W_S-E^{|S|})\le b|S|-k,\qquad
+ [y^{b|S|-k}](W_S-E^{|S|})=x(S).
+\end{equation}
+Indeed, only one factor may contribute a difference at this degree.
+The first bound in~\eqref{eq:rows} gives \(x(V)=0\).
+
+For each class of oriented cuts in~\eqref{eq:double}, subtract the
+uniform value from each factor at \(r=s=k\). The sum of the resulting
+products is zero. To see this, expand the products. The two sums of
+single factors are read by putting \(r=0\) or \(s=0\), since the top
+coefficient on the other side is \(1\). All four sums agree with the
+uniform ones by~\eqref{eq:comparison}. By~\eqref{eq:first} this gives
+\[
+ 0=\sum_{(S,T_1)} x(S)x(T_1)=-\sum_{(S,T_1)} x(S)^2 .
+\]
+A sum of squares in a rational polynomial ring vanishes only if each
+term vanishes, as is seen by evaluation at rational points. We have
+proved \(x(S)=0\) on either side of every edge with both sides of
+order at least two.
+
+For the leaf edges, use the identity
+\begin{equation}\label{eq:variance}
+ \sum_{i\in L}(W-EW_{-i})^2
+   = |L|W^2-2EWM+E^2(M^2-2WD).
+\end{equation}
+Indeed \(W_{-i}W_{-j}=W W_{-i,-j}\) for distinct indices.
+The uniform value of the right side is zero. In each product, replacing
+one of \(W,M,D\) by its difference from the uniform value saves at
+least \(b\) degrees by~\eqref{eq:rows}. The whole right side therefore
+has degree at most \(2Nb-b\). If \(2k<b\), the coefficient on the
+left at degree \(2Nb-2k\) gives \(\sum_{i\in L}x_i^2=0\), since
+\(W-EW_{-i}=\delta_iW_{-i}\). Hence \(x_i=0\) at every leaf.
+Now the sum on each side of every edge is zero. At any vertex,
+subtract the sums on all branches there from the total sum to obtain
+\(x_i=0\). This contradicts the definition of \(u\).
+
+\subsection{The remaining degrees}
+We must have \(2k\ge b\), equivalently \(2u\le b\). Expand \(W\) in
+the \(\delta_i\). Terms containing at least two differences have
+degree at most \((N-2)b+2u\le(N-1)b\). If the linear term
+\(E^{N-1}\sum_i\delta_i\) is nonzero, its degree is strictly greater
+than \((N-1)b\), since each \(\delta_i\) has zero constant term.
+The first bound of~\eqref{eq:rows} forces
+\(\sum_i\delta_i=0\). The same expansion for \(M\) has linear term
+\(-E^{N-2}\sum_{i\in L}\delta_i\). The second bound therefore gives
+\[
+ \sum_{i\in L}\delta_i=0,\qquad
+ \sum_{i\in L}(U_{B_i}-U_B)=0 .
+\]
+The second equality follows by applying \(\cl\).
+
+In \(\Delta K-\Delta W\), the terms proportional to \(E^{N-1}\)
+now cancel. The remaining terms have degree at most
+\((N-2)b+u\). In \(\Delta W\) the linear terms vanish, and all
+terms with at least three differences have degree strictly less than
+\((N-2)b+2u\). At this last degree the bound on \(\Delta K\) gives
+\[
+ 0=\sum_{i<j}x_ix_j=-\half\sum_i x_i^2 ,
+\]
+where any ordering of the vertices may be used. This is again
+impossible. Thus every \(E_i=E\), and Lemma~\ref{lem:root} proves
+the required rooted isomorphisms.
