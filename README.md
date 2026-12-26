@@ -159,7 +159,7 @@ The source archives open at their respective project roots. Extract them into se
 - **All-versions Concept DOI:** [10.5281/zenodo.25647287](https://doi.org/10.5281/zenodo.25647287)
 
 **Companion preprints.**
-- Shuhao Yan, *Reconstructing trees with at least three edges of maximum split size*, v2.0.0. [Zenodo DOI 10.5281/zenodo.25526420](https://doi.org/10.5281/zenodo.25526420) · [All versions 10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130) · [GitHub](https://github.com/top-ace/stanley-tree-m3)
+- Shuhao Yan, *Reconstructing trees with at least three edges of maximum split size*, v3.0.0 (100% Lean 4.36 verified). [Zenodo DOI 10.5281/zenodo.25651282](https://doi.org/10.5281/zenodo.25651282) · [All versions 10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130) · [GitHub](https://github.com/top-ace/stanley-tree-m3)
 - Shuhao Yan, *Trees of diameter seven are determined by their chromatic symmetric functions*, v1.0.0. [Zenodo DOI 10.5281/zenodo.25647819](https://doi.org/10.5281/zenodo.25647819) · [All versions 10.5281/zenodo.25647818](https://doi.org/10.5281/zenodo.25647818) · [GitHub](https://github.com/top-ace/stanley-tree-diameter7)
 
 ## License and contact
